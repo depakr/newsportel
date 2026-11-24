@@ -1,0 +1,2 @@
+<?php
+header('index.php');

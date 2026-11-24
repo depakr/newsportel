@@ -1,0 +1,83 @@
+/**
+ * Global smooth scrollbars — uses Site Setup primary color (--color-primary).
+ * Carousels that hide scrollbars keep their own rules (higher specificity).
+ */
+:root {
+	--halchal-scrollbar-size: 10px;
+	--halchal-scrollbar-track: color-mix(in srgb, var(--color-primary, #e85d04) 8%, #f0f2f5 92%);
+	--halchal-scrollbar-thumb: var(--color-primary, #e85d04);
+	--halchal-scrollbar-thumb-hover: color-mix(in srgb, var(--color-primary, #e85d04) 82%, #000000 18%);
+	--halchal-scrollbar-thumb-active: color-mix(in srgb, var(--color-primary, #e85d04) 70%, #000000 30%);
+}
+
+/* Firefox */
+html {
+	scrollbar-width: thin;
+	scrollbar-color: var(--halchal-scrollbar-thumb) var(--halchal-scrollbar-track);
+}
+
+*,
+*::before,
+*::after {
+	scrollbar-width: thin;
+	scrollbar-color: var(--halchal-scrollbar-thumb) var(--halchal-scrollbar-track);
+}
+
+/* Chromium / Safari / Edge */
+::-webkit-scrollbar {
+	width: var(--halchal-scrollbar-size);
+	height: var(--halchal-scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+	background: var(--halchal-scrollbar-track);
+	border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, var(--halchal-scrollbar-thumb) 88%, #ffffff 12%) 0%,
+		var(--halchal-scrollbar-thumb) 45%,
+		color-mix(in srgb, var(--halchal-scrollbar-thumb) 90%, #000000 10%) 100%
+	);
+	border-radius: 999px;
+	border: 2px solid var(--halchal-scrollbar-track);
+	min-height: 40px;
+	min-width: 40px;
+	transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--halchal-scrollbar-thumb-hover);
+	border-color: color-mix(in srgb, var(--halchal-scrollbar-track) 70%, var(--halchal-scrollbar-thumb) 30%);
+}
+
+::-webkit-scrollbar-thumb:active {
+	background: var(--halchal-scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+	background: var(--halchal-scrollbar-track);
+}
+
+/* Admin panel (uses --hc-admin-accent from Site Setup) */
+body.halchal-admin {
+	--halchal-scrollbar-thumb: var(--hc-admin-accent, #e85d04);
+	--halchal-scrollbar-thumb-hover: color-mix(in srgb, var(--hc-admin-accent, #e85d04) 82%, #000000 18%);
+	--halchal-scrollbar-thumb-active: color-mix(in srgb, var(--hc-admin-accent, #e85d04) 70%, #000000 30%);
+	--halchal-scrollbar-track: color-mix(in srgb, var(--hc-admin-accent, #e85d04) 8%, #eef1f5 92%);
+}
+
+/* Fallback when color-mix unsupported (older browsers) */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+	:root {
+		--halchal-scrollbar-track: #eceff3;
+		--halchal-scrollbar-thumb-hover: #c44d03;
+		--halchal-scrollbar-thumb-active: #a84302;
+	}
+	body.halchal-admin {
+		--halchal-scrollbar-track: #eceff3;
+		--halchal-scrollbar-thumb-hover: #c44d03;
+	}
+}

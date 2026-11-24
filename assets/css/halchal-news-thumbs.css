@@ -1,0 +1,106 @@
+/**
+ * News list thumbnails: fixed crop box so tall/wide uploads do not break layout.
+ */
+
+/* Shared thumb frame */
+.box-news > figure,
+.box-news-lg > figure,
+.large-news figure,
+.large-news > figure,
+.box-news.margin-top > figure {
+	overflow: hidden;
+	position: relative;
+	background: #f2f2f2;
+}
+
+.box-news > figure > a,
+.box-news-lg > figure > a,
+.large-news figure > a,
+.large-news > figure > a,
+.box-news > figure .news-video-thumb-link,
+.box-news-lg > figure .news-video-thumb-link,
+.large-news figure .news-video-thumb-link {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.box-news > figure img,
+.box-news-lg > figure img,
+.large-news figure img,
+.box-news > figure .news-video-thumb-img,
+.box-news-lg > figure .news-video-thumb-img,
+.large-news figure .news-video-thumb-img,
+img.news-list-thumb-img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+}
+
+/* Compact list (category columns, small blocks) */
+.box-news > figure,
+.box-news.margin-top > figure {
+	float: left;
+	width: 120px;
+	height: 90px;
+	margin: 0 14px 8px 0;
+}
+
+/* Category / archive list (AJAX pagination) */
+.box-news-lg > figure {
+	float: left;
+	width: 200px;
+	height: 150px;
+	margin: 0 16px 10px 0;
+}
+
+/* Featured block (homepage category lead story) */
+.large-news > figure,
+.large-news figure {
+	float: none;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	max-height: 320px;
+	margin-bottom: 12px;
+}
+
+/* Clear floats after list items */
+.box-news::after,
+.box-news-lg::after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+@media (max-width: 767px) {
+	.box-news > figure,
+	.box-news.margin-top > figure,
+	.box-news-lg > figure {
+		float: none;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		max-height: 240px;
+		margin-right: 0;
+		margin-bottom: 10px;
+	}
+}
+
+/* Short excerpt under compact list titles (homepage category columns) */
+.box-news > p.halchal-news-excerpt,
+.box-news.margin-top > p.halchal-news-excerpt {
+	margin: 4px 0 2px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: #666;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}

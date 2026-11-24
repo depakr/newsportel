@@ -1,0 +1,2 @@
+# Served dynamically by robots.php (Sitemap URL from config)
+# Request robots.txt – see .htaccess rewrite to robots.php

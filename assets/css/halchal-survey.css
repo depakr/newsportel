@@ -1,0 +1,480 @@
+/**
+ * ताली / गाली — professional public survey UI
+ * Brand accent: site orange; tali green / gali red only for vote meaning.
+ */
+
+.halchal-survey-page {
+    --sv-ink: #142033;
+    --sv-muted: #64748b;
+    --sv-line: #e8edf4;
+    --sv-surface: #ffffff;
+    --sv-soft: #f7f8fb;
+    --sv-accent: var(--color-header-bg, #e85d04);
+    --sv-accent-soft: color-mix(in srgb, var(--sv-accent) 12%, #ffffff);
+    --sv-tali: #0f766e;
+    --sv-tali-soft: #ecfdf8;
+    --sv-gali: #b42318;
+    --sv-gali-soft: #fef3f2;
+    --sv-radius: 14px;
+    --sv-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    font-family: var(--font-body, "Ek Mukta", "Noto Sans Devanagari", sans-serif);
+    color: var(--sv-ink);
+    padding-bottom: 2.5rem;
+}
+
+.halchal-survey-page .module {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+}
+
+.halchal-survey-page .module > header h1 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid var(--sv-accent);
+    font-weight: 800;
+    color: var(--sv-ink);
+    font-size: var(--halchal-feature-fs-page, 1.85rem);
+}
+
+.halchal-survey-title-en {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--sv-muted);
+}
+
+.halchal-survey {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.halchal-survey-shell {
+    background: var(--sv-surface);
+    border: 1px solid var(--sv-line);
+    border-radius: calc(var(--sv-radius) + 2px);
+    box-shadow: var(--sv-shadow);
+    overflow: hidden;
+    width: 100%;
+}
+
+.halchal-survey-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--sv-line);
+}
+
+.halchal-survey-topbar__left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.halchal-survey-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    background: var(--sv-accent-soft);
+    color: var(--sv-accent);
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.halchal-survey-pill--live {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.halchal-survey-pill--live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.16);
+    display: inline-block;
+}
+
+.halchal-survey-pill--muted {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.halchal-survey-count {
+    font-size: 1.12rem;
+    color: var(--sv-muted);
+    font-weight: 600;
+}
+
+.halchal-survey-count strong {
+    color: var(--sv-ink);
+    font-size: 1.28rem;
+}
+
+.halchal-survey-question {
+    padding: 1.5rem 1.75rem 0.5rem;
+    text-align: center;
+}
+
+.halchal-survey-question__kicker {
+    margin: 0 0 0.45rem;
+    color: var(--sv-muted);
+    font-size: 1.12rem;
+    font-weight: 700;
+}
+
+.halchal-survey-question__text {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.65;
+    color: var(--sv-ink);
+    text-align: left;
+}
+
+.halchal-survey-question__note {
+    margin: 0;
+    color: var(--sv-muted);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.halchal-survey-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 1.25rem 1.75rem 0.5rem;
+}
+
+.halchal-survey-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    padding: 1.15rem 1.25rem;
+    border-radius: 16px;
+    border: 1.5px solid #dbe3ee;
+    background: var(--sv-soft);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    font-family: inherit;
+}
+
+.halchal-survey-btn:hover:not(:disabled),
+.halchal-survey-btn:focus-visible:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(20, 32, 51, 0.08);
+    outline: none;
+}
+
+.halchal-survey-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.halchal-survey-btn.is-loading {
+    opacity: 0.65;
+}
+
+.halchal-survey-btn--tali:hover:not(:disabled),
+.halchal-survey-btn--tali:focus-visible:not(:disabled) {
+    border-color: var(--sv-tali);
+    background: var(--sv-tali-soft);
+}
+
+.halchal-survey-btn--gali:hover:not(:disabled),
+.halchal-survey-btn--gali:focus-visible:not(:disabled) {
+    border-color: var(--sv-gali);
+    background: var(--sv-gali-soft);
+}
+
+.halchal-survey-btn__emoji {
+    font-size: 2.35rem;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+.halchal-survey-btn__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.halchal-survey-btn__label {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--sv-ink);
+    line-height: 1.2;
+}
+
+.halchal-survey-btn__hint {
+    font-size: 1rem;
+    color: var(--sv-muted);
+    font-weight: 600;
+}
+
+.halchal-survey-voted-chip {
+    margin: 1.15rem 1.75rem 0.35rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 12px;
+    background: var(--sv-accent-soft);
+    border: 1px solid color-mix(in srgb, var(--sv-accent) 25%, #ffffff);
+    color: var(--sv-ink);
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.18rem;
+}
+
+.halchal-survey-status {
+    margin: 0.85rem 1.75rem 0;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--sv-line);
+    color: #334155;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.halchal-survey-results {
+    margin: 1.15rem 1.5rem 1.35rem;
+    padding: 1.2rem 1.25rem 1.1rem;
+    border-radius: 16px;
+    background: var(--sv-soft);
+    border: 1px solid var(--sv-line);
+}
+
+.halchal-survey-results__head {
+    margin-bottom: 0.85rem;
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sv-muted);
+}
+
+.halchal-survey-meter {
+    display: flex;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #e2e8f0;
+    margin-bottom: 1rem;
+}
+
+.halchal-survey-meter__tali,
+.halchal-survey-meter__gali {
+    min-width: 0;
+    transition: width 0.45s ease;
+}
+
+.halchal-survey-meter__tali {
+    background: linear-gradient(90deg, #14b8a6, var(--sv-tali));
+}
+
+.halchal-survey-meter__gali {
+    background: linear-gradient(90deg, #f97066, var(--sv-gali));
+}
+
+.halchal-survey-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.halchal-survey-stat {
+    padding: 0.85rem 0.85rem 0.75rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--sv-line);
+}
+
+.halchal-survey-stat.is-lead {
+    box-shadow: 0 0 0 1px currentColor inset;
+}
+
+.halchal-survey-stat--tali.is-lead {
+    border-color: color-mix(in srgb, var(--sv-tali) 35%, #fff);
+    background: var(--sv-tali-soft);
+    color: var(--sv-tali);
+}
+
+.halchal-survey-stat--gali.is-lead {
+    border-color: color-mix(in srgb, var(--sv-gali) 35%, #fff);
+    background: var(--sv-gali-soft);
+    color: var(--sv-gali);
+}
+
+.halchal-survey-stat__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 0.45rem;
+}
+
+.halchal-survey-stat__label {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--sv-muted);
+}
+
+.halchal-survey-stat__pct {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--sv-ink);
+    line-height: 1;
+}
+
+.halchal-survey-stat--tali .halchal-survey-stat__pct { color: var(--sv-tali); }
+.halchal-survey-stat--gali .halchal-survey-stat__pct { color: var(--sv-gali); }
+
+.halchal-survey-stat__track {
+    height: 6px;
+    border-radius: 999px;
+    background: #e8eef5;
+    overflow: hidden;
+    margin-bottom: 0.4rem;
+}
+
+.halchal-survey-stat__track i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.45s ease;
+}
+
+.halchal-survey-stat--tali .halchal-survey-stat__track i { background: var(--sv-tali); }
+.halchal-survey-stat--gali .halchal-survey-stat__track i { background: var(--sv-gali); }
+
+.halchal-survey-stat__count {
+    font-size: 1.02rem;
+    color: var(--sv-muted);
+    font-weight: 600;
+}
+
+.halchal-survey-footnote {
+    margin: 0.95rem 0 0;
+    text-align: center;
+    font-size: 1.12rem;
+    color: var(--sv-muted);
+}
+
+.halchal-survey-footnote strong {
+    color: var(--sv-ink);
+}
+
+.halchal-survey-share-wrap {
+    padding: 0 1.5rem 1.35rem;
+}
+
+.halchal-survey-share-wrap .halchal-feature-share {
+    margin: 0;
+    border-radius: 14px;
+}
+
+.halchal-survey-share-wrap .halchal-feature-share__label {
+    font-size: 1.2rem !important;
+}
+
+.halchal-survey-share-wrap .halchal-feature-share__sub {
+    font-size: 1rem !important;
+}
+
+.halchal-survey-share-wrap .halchal-feature-share__btn {
+    font-size: 1rem !important;
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+}
+
+.halchal-survey-more {
+    text-align: center;
+    margin: 0;
+    padding: 0 1rem 1rem;
+}
+
+.halchal-survey-more a {
+    font-weight: 700;
+    color: var(--sv-accent);
+    text-decoration: none;
+}
+
+.halchal-survey-more a:hover {
+    text-decoration: underline;
+}
+
+.halchal-survey--compact .halchal-survey-question {
+    padding: 1rem 1rem 0.2rem;
+}
+
+.halchal-survey--compact .halchal-survey-question__text {
+    font-size: 1.22rem;
+}
+
+.halchal-survey--compact .halchal-survey-actions {
+    padding: 0.85rem 1rem 0.2rem;
+}
+
+.halchal-survey--compact .halchal-survey-btn {
+    min-height: 76px;
+    padding: 0.8rem;
+}
+
+.halchal-mood-survey-home {
+    padding: 0 0 10px;
+}
+
+.halchal-mood-survey-home .halchal-survey {
+    max-width: 920px;
+    padding: 0 12px;
+}
+
+@media (max-width: 640px) {
+    .halchal-survey-actions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .halchal-survey-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .halchal-survey-question__text {
+        text-align: left;
+        font-size: 1.28rem;
+    }
+
+    .halchal-survey-topbar,
+    .halchal-survey-question,
+    .halchal-survey-actions,
+    .halchal-survey-results,
+    .halchal-survey-share-wrap,
+    .halchal-survey-voted-chip,
+    .halchal-survey-status {
+        margin-left: 0.85rem;
+        margin-right: 0.85rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .halchal-survey-topbar,
+    .halchal-survey-question,
+    .halchal-survey-actions,
+    .halchal-survey-results,
+    .halchal-survey-share-wrap {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

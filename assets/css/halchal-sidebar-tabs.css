@@ -1,0 +1,63 @@
+/**
+ * Sidebar "ताजा समाचार" / "धेरै पढिएको" tabs (inc/popularNews.php).
+ * Overrides global link + nav-tab rules so inactive tab text stays readable.
+ */
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav {
+	display: flex;
+	width: 100%;
+	margin-bottom: 0;
+	border-bottom: 2px solid #e8e8e8;
+	background: #f7f7f7;
+}
+
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav > li {
+	flex: 1 1 50%;
+	float: none;
+	width: 50%;
+	margin-bottom: 0;
+	text-align: center;
+}
+
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav > li > a {
+	display: block;
+	margin: 0;
+	padding: 12px 8px;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: #333 !important;
+	background: #f0f0f0 !important;
+	border: 1px solid #e0e0e0 !important;
+	border-bottom: none !important;
+	border-radius: 0;
+}
+
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav > li > a:hover,
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav > li > a:focus {
+	color: var(--color-header-bg) !important;
+	background: #fff !important;
+}
+
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav > li > .nav-link.active,
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav > li > .nav-link.active:hover,
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav > li > .nav-link.active:focus {
+	color: #fff !important;
+	background: var(--color-header-bg) !important;
+	border-color: var(--color-header-bg) !important;
+	cursor: default;
+}
+
+.halchal-sidebar-tabs .tab-content > .tab-pane {
+	padding: 12px 16px 16px;
+}
+
+/* BS5: .fade.show — style3 only restores opacity for .fade.in */
+.halchal-sidebar-tabs .tab-content > .tab-pane.fade.show {
+	display: block;
+	opacity: 1;
+}
+
+.halchal-sidebar-tabs .tab-content > .active {
+	height: 370px;
+	overflow-y: auto;
+}

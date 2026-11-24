@@ -1,0 +1,114 @@
+/**
+ * Article AI summary card (TL;DR · छोटो सार)
+ */
+.news-summary-card {
+	margin: 1rem 0 1.25rem;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	box-shadow: 0 2px 14px rgba(30, 58, 82, 0.08);
+	background: #fff;
+}
+
+.news-summary-card-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 12px 18px;
+	background: var(--color-header-bg, #2f9999);
+	color: var(--color-on-primary, #fff);
+	font-size: var(--hp-text-lg, 17px);
+	font-weight: 700;
+	line-height: 1.35;
+	text-align: left;
+}
+
+.news-summary-card-title::before {
+	content: '';
+	flex-shrink: 0;
+	width: var(--hp-heading-bar-width, 4px);
+	height: 1.15em;
+	min-height: 18px;
+	border-radius: 2px;
+	background: rgba(255, 255, 255, 0.92);
+}
+
+.news-summary-card-body {
+	padding: 1.1rem 1.25rem 1rem;
+	background: #f8fafb;
+}
+
+.news-summary-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.news-summary-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.55rem;
+	margin: 0 0 0.75rem;
+	padding: 0 !important;
+	position: static !important;
+	font-size: var(--hp-text-base, 15px);
+	line-height: 1.6;
+	color: var(--color-body, #333);
+}
+
+.news-summary-list li:last-child {
+	margin-bottom: 0;
+}
+
+/* Override style3.css .module-detail>section ul>li:before (FA caret, position:absolute) */
+.news-summary-list li::before,
+.module-detail > section ul.news-summary-list > li::before,
+.module-detail > section ul.news-summary-list > li:first-child::before {
+	content: '▸' !important;
+	flex: 0 0 auto;
+	display: block !important;
+	position: static !important;
+	left: auto !important;
+	top: auto !important;
+	margin: 0.12em 0 0;
+	padding: 0;
+	font-family: var(--font-body, inherit) !important;
+	font-size: 0.95em;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--hp-heading-color, var(--color-header-bg, #e85d04)) !important;
+	background: none;
+}
+
+.news-summary-card-body > p:not(.news-summary-attribution) {
+	font-size: var(--hp-text-base, 15px);
+	line-height: 1.6;
+	color: var(--color-body, #333);
+	margin: 0 0 0.75rem;
+}
+
+.news-summary-attribution {
+	margin: 1rem 0 0;
+	padding-top: 0.75rem;
+	border-top: 1px solid #e2e8ec;
+	font-size: var(--hp-text-sm, 14px);
+	line-height: 1.4;
+	color: #7a8a96;
+}
+
+@media (max-width: 767px) {
+	.news-summary-card-title {
+		font-size: var(--hp-text-md, 16px);
+		padding: 11px 14px;
+	}
+
+	.news-summary-card-body {
+		padding: 1rem 1rem 0.9rem;
+	}
+
+	.news-summary-list li {
+		font-size: var(--hp-text-base, 15px);
+		gap: 0.45rem;
+	}
+}

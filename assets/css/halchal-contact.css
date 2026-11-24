@@ -1,0 +1,185 @@
+/**
+ * Contact Us page — info panel + form
+ */
+.halchal-contact-page .halchal-contact-layout {
+	align-items: flex-start;
+}
+
+.halchal-contact-info {
+	background: #fff;
+	border: 1px solid #e8ecef;
+	border-radius: 10px;
+	padding: 1.25rem 1.35rem 1.1rem;
+	box-shadow: 0 2px 12px rgba(30, 58, 82, 0.06);
+	margin-bottom: 1.5rem;
+}
+
+.halchal-contact-info-block + .halchal-contact-info-block {
+	margin-top: 1.15rem;
+	padding-top: 1.1rem;
+	border-top: 1px solid #eef1f4;
+}
+
+.halchal-contact-logo-link {
+	display: inline-block;
+	margin-bottom: 0.65rem;
+}
+
+.halchal-contact-logo {
+	max-width: 180px;
+	height: auto;
+	display: block;
+}
+
+.halchal-contact-org {
+	font-size: var(--hp-text-lg, 17px);
+	font-weight: 700;
+	color: var(--color-body, #333);
+	margin: 0 0 0.5rem;
+	line-height: 1.35;
+}
+
+.halchal-contact-line,
+.halchal-contact-reg {
+	font-size: var(--hp-text-md, 15px);
+	line-height: 1.55;
+	margin: 0 0 0.45rem;
+	color: var(--color-body, #444);
+}
+
+.halchal-contact-reg {
+	font-size: var(--hp-text-sm, 14px);
+	color: #555;
+}
+
+.halchal-contact-line--icon {
+	display: flex;
+	gap: 0.55rem;
+	align-items: flex-start;
+}
+
+.halchal-contact-line--icon > .fa {
+	flex-shrink: 0;
+	width: 1.1em;
+	margin-top: 0.2em;
+	color: var(--color-header-bg, #e85d04);
+}
+
+.halchal-contact-link {
+	color: var(--color-link, #337ab7);
+	text-decoration: none;
+}
+
+.halchal-contact-link:hover {
+	color: var(--color-link-hover, #23527c);
+	text-decoration: underline;
+}
+
+.halchal-contact-subhead {
+	font-size: var(--hp-text-lg, 17px) !important;
+}
+
+.halchal-contact-social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 0.35rem;
+}
+
+.halchal-contact-social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	color: #fff !important;
+	text-decoration: none;
+	font-size: 16px;
+	transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.halchal-contact-social a:hover {
+	transform: translateY(-1px);
+	opacity: 0.92;
+	color: #fff !important;
+}
+
+.halchal-contact-social a:nth-child(1) { background: #1877f2; }
+.halchal-contact-social a:nth-child(2) { background: #000; }
+.halchal-contact-social a:nth-child(3) { background: #ff0000; }
+.halchal-contact-social a:nth-child(4) { background: #010101; }
+
+.halchal-contact-form-wrap {
+	background: #fff;
+	border: 1px solid #e8ecef;
+	border-radius: 10px;
+	padding: 1.35rem 1.5rem 1.5rem;
+	box-shadow: 0 2px 12px rgba(30, 58, 82, 0.06);
+}
+
+.halchal-contact-form .form-label {
+	font-weight: 600;
+	font-size: var(--hp-text-md, 15px);
+	margin-bottom: 0.35rem;
+}
+
+.halchal-contact-form .form-control {
+	border-radius: 8px;
+	padding: 0.65rem 0.85rem;
+	min-height: 46px;
+	font-size: var(--hp-text-base, 15px);
+}
+
+.halchal-contact-form .form-control:focus {
+	border-color: var(--color-header-bg, #e85d04);
+	box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.15);
+}
+
+.halchal-contact-form textarea.form-control {
+	min-height: 140px;
+	resize: vertical;
+}
+
+.halchal-contact-form .invalid-feedback {
+	display: block;
+	font-size: var(--hp-text-sm, 14px);
+}
+
+.halchal-contact-form .form-control.is-invalid {
+	border-color: #dc3545;
+}
+
+.halchal-contact-submit {
+	padding: 0.6rem 1.75rem;
+	font-weight: 600;
+	border-radius: 8px;
+	background: var(--color-header-bg, #e85d04) !important;
+	border-color: var(--color-header-bg, #e85d04) !important;
+	color: var(--color-on-primary, #fff) !important;
+}
+
+.halchal-contact-submit:hover,
+.halchal-contact-submit:focus {
+	filter: brightness(0.95);
+	color: #fff !important;
+}
+
+.halchal-contact-ad-intro {
+	margin-bottom: 1rem;
+	border-radius: 8px;
+}
+
+.halchal-contact-recaptcha-note {
+	font-size: var(--hp-text-sm, 14px);
+	color: #6c757d;
+	margin: 0.5rem 0 0;
+}
+
+@media (min-width: 992px) {
+	.halchal-contact-info {
+		position: sticky;
+		top: 88px;
+		margin-bottom: 0;
+	}
+}

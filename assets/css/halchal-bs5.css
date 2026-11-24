@@ -1,0 +1,360 @@
+/**
+ * Bootstrap 5 migration layer — theme + BS3 class aliases used in legacy markup.
+ */
+
+/* Skip link — hidden until keyboard focus (styles in head, not footer) */
+.skip-link.visually-hidden-focusable:not(:focus):not(:focus-within) {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+.skip-link.visually-hidden-focusable:focus,
+.skip-link.visually-hidden-focusable:focus-within {
+	position: fixed !important;
+	top: 8px !important;
+	left: 8px !important;
+	z-index: 100002 !important;
+	width: auto !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 10px 16px !important;
+	overflow: visible !important;
+	clip: auto !important;
+	white-space: normal !important;
+	background: var(--color-primary, #0d6efd);
+	color: var(--color-on-primary, #fff) !important;
+	font-weight: 600;
+	border-radius: 6px;
+	text-decoration: none !important;
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* No underlines on links (BS5 reboot + style3 a:hover add underline) */
+:root {
+	--bs-link-decoration: none;
+	--bs-link-hover-decoration: none;
+}
+
+a,
+a:hover,
+a:focus,
+a:active,
+a:visited,
+.link-primary,
+.link-secondary,
+.link-body-emphasis,
+.dropdown-item,
+.btn-link {
+	text-decoration: none !important;
+	text-decoration-line: none !important;
+}
+
+/* style3.css: .fade { opacity: 0 } + .fade.in — BS5 tabs/modals use .fade.show */
+.tab-pane.fade.show {
+	opacity: 1;
+}
+
+/* Sticky header (replaces Bootstrap 3 affix) — logo + nav stick together */
+.halchal-sticky-chrome {
+	position: sticky;
+	top: 0;
+	z-index: 1030;
+}
+
+.header-bottom.halchal-header-sticky {
+	position: relative;
+	top: auto;
+	z-index: auto;
+}
+
+/* Main nav bar — replaces navbar-default */
+.halchal-main-navbar {
+	background-color: var(--color-header-bg, #3d4c54);
+	border: none;
+	border-radius: 0;
+	margin-bottom: 0;
+	/* BS5 rem sizes follow html { font-size: 10px } from style3 — use px from site base */
+	--bs-nav-link-font-size: var(--font-size-nav, 16px);
+	--bs-navbar-nav-link-padding-x: 0.9rem;
+	--bs-navbar-nav-link-padding-y: var(--hp-header-strip-py, 11px);
+}
+
+.halchal-main-navbar .navbar-nav .nav-link {
+	color: var(--color-on-primary, #fff);
+	font-weight: 600;
+	font-size: var(--font-size-nav, 16px);
+	line-height: 1.35;
+}
+
+.halchal-main-navbar .navbar-nav .dropdown-menu .dropdown-item {
+	font-size: var(--font-size-base, 15px);
+	padding-top: 0.45rem;
+	padding-bottom: 0.45rem;
+}
+
+.halchal-main-navbar .navbar-nav .nav-link .fa {
+	font-size: 0.95em;
+}
+
+.halchal-main-navbar .navbar-nav .nav-link:hover,
+.halchal-main-navbar .navbar-nav .nav-link:focus {
+	color: var(--color-on-primary, #fff);
+	opacity: 0.92;
+}
+
+.halchal-nav-stack .halchal-main-navbar .navbar-nav > .nav-item.active > .nav-link,
+.halchal-nav-stack .halchal-main-navbar .navbar-nav > .nav-item.active > .nav-link:hover {
+	background: rgba(255, 255, 255, 0.15);
+	color: var(--color-on-primary, #fff);
+}
+
+.halchal-main-navbar .navbar-toggler {
+	border: 2px solid var(--color-on-primary, #fff);
+	border-radius: 8px;
+	padding: 8px 10px;
+}
+
+.halchal-main-navbar .navbar-toggler:focus {
+	box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.35);
+}
+
+.halchal-main-navbar .navbar-toggler-icon {
+	filter: invert(1) brightness(2);
+}
+
+/* Mobile offcanvas drawer — must sit outside sticky header (see inc/header.php) */
+.halchal-mobile-offcanvas.offcanvas {
+	background: var(--color-header-bg, #e67e22);
+	color: #fff;
+	width: min(290px, 82vw);
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	bottom: 0 !important;
+	height: 100dvh !important;
+	max-height: 100dvh !important;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	z-index: 1055;
+	touch-action: pan-y;
+}
+
+.halchal-mobile-offcanvas .offcanvas-header,
+.halchal-mobile-offcanvas .halchal-offcanvas-header {
+	flex-shrink: 0;
+	background: rgba(0, 0, 0, 0.14);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.halchal-mobile-offcanvas .offcanvas-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	max-height: none;
+	overflow-x: hidden;
+	overflow-y: auto !important;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior: contain;
+	touch-action: pan-y;
+	padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.halchal-mobile-offcanvas .offcanvas-title {
+	color: #fff;
+	font-weight: 700;
+}
+
+.halchal-mobile-offcanvas .halchal-offcanvas-header .btn-close {
+	filter: invert(1) brightness(2);
+	opacity: 0.9;
+}
+
+.halchal-mobile-offcanvas .btn-close {
+	filter: invert(1) brightness(2);
+	opacity: 0.9;
+}
+
+.halchal-mobile-offcanvas .nav-link {
+	color: #fff !important;
+	font-weight: 600;
+	font-size: var(--font-size-nav, 16px);
+	line-height: 1.35;
+	padding: 12px 18px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.halchal-mobile-offcanvas .dropdown-item {
+	font-size: var(--font-size-base, 15px);
+}
+
+.halchal-mobile-offcanvas .nav-link:hover,
+.halchal-mobile-offcanvas .nav-link:focus {
+	background: rgba(0, 0, 0, 0.12);
+	color: #fff !important;
+}
+
+.halchal-mobile-offcanvas .nav-item.active > .nav-link {
+	background: rgba(0, 0, 0, 0.2);
+	border-left: 4px solid #fff;
+	padding-left: 14px;
+}
+
+.halchal-mobile-offcanvas .dropdown-menu,
+.halchal-mobile-offcanvas .dropdown-menu.show {
+	display: none;
+	background: rgba(0, 0, 0, 0.22) !important;
+	border: none !important;
+	position: static !important;
+	float: none !important;
+	width: 100% !important;
+	transform: none !important;
+	inset: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+	max-height: none !important;
+	overflow: visible !important;
+}
+
+.halchal-mobile-offcanvas .dropdown-menu.show {
+	display: block !important;
+}
+
+.halchal-mobile-offcanvas .nav-item.dropdown.show > .nav-link,
+.halchal-mobile-offcanvas .nav-item.dropdown.show > .nav-link:hover {
+	background: rgba(0, 0, 0, 0.16);
+}
+
+.halchal-mobile-offcanvas .dropdown-divider {
+	border-color: rgba(255, 255, 255, 0.22);
+	opacity: 1;
+	margin: 0;
+}
+
+.halchal-mobile-offcanvas .dropdown-item {
+	color: #fff !important;
+	padding: 11px 18px 11px 30px;
+	white-space: normal;
+}
+
+.halchal-mobile-offcanvas .dropdown-item:hover,
+.halchal-mobile-offcanvas .dropdown-item:focus {
+	background: rgba(0, 0, 0, 0.1);
+	color: #fff;
+}
+
+/* Carousel layout: see halchal-slider.css */
+.slider .carousel-control-prev-icon,
+.slider .carousel-control-next-icon {
+	background-size: 100% 100%;
+}
+
+/* Legacy label badge in menu */
+.label.label-danger,
+.badge.bg-danger.halchal-badge-new {
+	font-size: 10px;
+	vertical-align: middle;
+	margin-left: 4px;
+}
+
+/* Sidebar tabs */
+.halchal-sidebar-tabs-nav {
+	flex-wrap: wrap;
+}
+
+/* BS3 button alias (remaining templates) */
+.btn-default {
+	color: #333;
+	background-color: #fff;
+	border-color: #ccc;
+}
+.btn-default:hover {
+	color: #333;
+	background-color: #e6e6e6;
+	border-color: #adadad;
+}
+
+/* Breadcrumb — slashes only; no FA chevrons / stray icons */
+nav.breadcrumb-nav {
+	padding-top: 14px;
+	padding-bottom: 14px;
+}
+
+nav.breadcrumb-nav .breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: transparent;
+	border-radius: 0;
+}
+
+nav.breadcrumb-nav .breadcrumb-item {
+	display: flex;
+	align-items: center;
+}
+
+nav.breadcrumb-nav .breadcrumb-item a::before,
+nav.breadcrumb-nav .breadcrumb > li + li::before {
+	content: none !important;
+	display: none !important;
+}
+
+nav.breadcrumb-nav .breadcrumb-item + .breadcrumb-item::before {
+	content: "/" !important;
+	display: inline-block !important;
+	font-family: var(--font-body), sans-serif !important;
+	font-weight: 400;
+	font-size: var(--hp-text-base, 15px);
+	color: #888 !important;
+	padding: 0 0.4rem;
+	float: none;
+	position: static;
+	background: none;
+}
+
+nav.breadcrumb-nav .breadcrumb-item a {
+	color: var(--color-header-bg, #e85d04) !important;
+	text-decoration: none !important;
+	font-size: var(--hp-text-base, 15px);
+}
+
+nav.breadcrumb-nav .breadcrumb-item a:hover,
+nav.breadcrumb-nav .breadcrumb-item a:focus {
+	opacity: 0.85;
+}
+
+nav.breadcrumb-nav .breadcrumb-item.active {
+	color: var(--color-body, #555) !important;
+	font-size: var(--hp-text-base, 15px);
+}
+
+nav.breadcrumb-nav h2::before,
+nav.breadcrumb-nav h3::before,
+nav.breadcrumb-nav header::before {
+	content: none !important;
+	display: none !important;
+}
+
+/* No list bullets / FA carets inside breadcrumb (e.g. leaked summary-list markers) */
+nav.breadcrumb-nav ul,
+nav.breadcrumb-nav .news-summary-list {
+	display: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+nav.breadcrumb-nav ol.breadcrumb > li::after {
+	content: none !important;
+	display: none !important;
+}

@@ -1,0 +1,341 @@
+/* Header top utility bar — clean flex layout */
+.halchal-header-top-bar {
+	background: var(--color-header-top-bg, #f0f2f5);
+	border-top: none;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+	padding: 8px 0;
+	font-size: 13px;
+	line-height: 1.4;
+}
+.halchal-header-top-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+}
+.halchal-header-top-inner--utils .halchal-header-top-date {
+	flex: 1 1 auto;
+	justify-content: flex-start;
+	text-align: left;
+}
+.halchal-header-top-date {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px 12px;
+	flex: 1 1 280px;
+	min-width: 0;
+	text-align: center;
+	color: var(--color-body, #444);
+}
+.halchal-header-top-date .halchal-date-np,
+.halchal-header-top-date .halchal-date-en {
+	white-space: nowrap;
+}
+.halchal-header-top-date .halchal-date-sep {
+	color: rgba(0, 0, 0, 0.25);
+	font-weight: 300;
+	user-select: none;
+}
+/* Font Awesome in header top (CDN); BS5 button reset must not break glyphs */
+.halchal-header-top-social a .fa,
+.halchal-search-toggle .fa {
+	font-family: FontAwesome !important;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	line-height: 1;
+	display: inline-block;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+.halchal-header-top-social a.halchal-soc-rss .fa-rss:before {
+	content: "\f09e";
+}
+.halchal-search-toggle .fa-search:before {
+	content: "\f002";
+}
+.halchal-header-top-social .halchal-search-toggle {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	min-width: 32px;
+	margin: 0;
+	padding: 0;
+	flex-shrink: 0;
+	border-radius: 6px;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	background: #fff;
+	color: var(--color-body, #333) !important;
+	box-shadow: none;
+	line-height: 1;
+	vertical-align: middle;
+	cursor: pointer;
+}
+.halchal-header-top-social .halchal-search-toggle .fa {
+	font-size: 15px;
+	width: 1em;
+	text-align: center;
+	color: var(--color-body, #333) !important;
+}
+.halchal-header-top-social .halchal-search-toggle:hover,
+.halchal-header-top-social .halchal-search-toggle:focus {
+	background: #f4f4f4;
+	color: var(--color-body, #333) !important;
+}
+.halchal-header-top-social {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	flex: 0 1 auto;
+}
+.halchal-header-top-social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	min-width: 32px;
+	border-radius: 6px;
+	color: #fff !important;
+	text-decoration: none;
+	font-size: 15px;
+	line-height: 1;
+	transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.halchal-header-top-social a .fa {
+	font-size: 15px;
+	width: 1em;
+	text-align: center;
+	color: #fff !important;
+}
+.halchal-header-top-social a:hover {
+	transform: translateY(-1px);
+	opacity: 0.92;
+	color: #fff;
+}
+.halchal-header-top-social a.halchal-soc-fb { background: #1877f2; }
+.halchal-header-top-social a.halchal-soc-tw { background: #000; }
+.halchal-header-top-social a.halchal-soc-yt { background: #ff0000; }
+.halchal-header-top-social a.halchal-soc-tt { background: #010101; }
+.halchal-header-top-social a.halchal-soc-rss { background: var(--color-primary, #e85d04); }
+@media (max-width: 991px) {
+	.halchal-header-top-inner:not(.halchal-header-top-inner--utils) {
+		justify-content: center;
+	}
+	.halchal-header-top-inner--utils {
+		justify-content: space-between;
+	}
+	.halchal-header-top-inner--utils .halchal-header-top-date {
+		justify-content: flex-start;
+		text-align: left;
+	}
+	.halchal-header-top-inner--utils .halchal-header-top-date .halchal-date-np,
+	.halchal-header-top-inner--utils .halchal-header-top-date .halchal-date-en {
+		white-space: normal;
+	}
+}
+
+/* Small devices — hide header ad; keep date left, search + RSS right */
+@media (max-width: 767.98px) {
+	.header-mid .header-ad {
+		display: none !important;
+	}
+
+	.header-mid .logo-div {
+		text-align: center;
+	}
+
+	.halchal-header-top-inner--utils {
+		justify-content: space-between;
+		flex-wrap: nowrap;
+	}
+
+	.halchal-header-top-inner--utils .halchal-header-top-date {
+		flex: 1 1 auto;
+		justify-content: flex-start;
+		text-align: left;
+		min-width: 0;
+	}
+
+	.halchal-header-top-social {
+		flex: 0 0 auto;
+	}
+}
+
+/* Desktop header-mid:
+ * - with ad (image 3): logo LEFT + banner RIGHT
+ * - no ad: logo centered
+ * Sticky compact bar still uses centered logo on scroll.
+ */
+@media (min-width: 992px) {
+	.header-mid {
+		padding-top: 10px;
+		padding-bottom: 12px;
+	}
+
+	.halchal-header-mid-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px 24px;
+		width: 100%;
+	}
+
+	.halchal-header-mid-logo {
+		flex: 0 0 auto;
+		text-align: left !important;
+		max-width: 280px;
+	}
+
+	.halchal-header-mid-logo > a {
+		margin-top: 0;
+		display: inline-block;
+	}
+
+	.halchal-header-mid-logo .site-logo-img {
+		display: block;
+		height: auto;
+		max-height: 88px;
+		width: auto;
+		max-width: 100%;
+		object-fit: contain;
+	}
+
+	.halchal-header-mid-ad {
+		flex: 1 1 auto;
+		min-width: 0;
+		text-align: right;
+	}
+
+	.halchal-header-mid-ad .header-ad,
+	.halchal-header-mid-ad .header-ad > a {
+		display: block;
+		margin-top: 0;
+		text-align: right;
+	}
+
+	.halchal-header-mid-ad .header-ad img,
+	.halchal-header-mid-ad img {
+		display: inline-block;
+		max-width: 100%;
+		height: auto;
+		max-height: 90px;
+		width: auto;
+		object-fit: contain;
+		vertical-align: middle;
+	}
+
+	#site-header:not(.halchal-header-has-ad) .header-mid .logo-div {
+		text-align: center;
+	}
+
+	/* Override style3 left/center conflicts when ad is present */
+	#site-header.halchal-header-has-ad .header-mid .logo-div {
+		text-align: left !important;
+	}
+
+	#site-header.halchal-header-has-ad .header-mid .header-ad {
+		text-align: right !important;
+	}
+}
+
+/* Compact sticky logo above nav after scroll */
+.halchal-sticky-logo-bar {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	background: #fff;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+	padding: 8px 12px;
+	max-height: 0;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+	transition: max-height 0.22s ease, opacity 0.18s ease, padding 0.22s ease;
+}
+
+body.halchal-nav-compact .halchal-sticky-logo-bar {
+	display: flex;
+	max-height: 64px;
+	opacity: 1;
+	pointer-events: auto;
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.halchal-sticky-logo-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 0;
+}
+
+.halchal-sticky-logo-img {
+	display: block;
+	height: 42px;
+	width: auto;
+	max-width: min(220px, 55vw);
+	object-fit: contain;
+}
+
+.halchal-sticky-chrome {
+	background: transparent;
+}
+
+/*
+ * Sticky inside #site-header only lasts until the header scrolls off.
+ * When compact, pin the chrome to the viewport and reserve space via spacer.
+ */
+body.halchal-nav-compact .halchal-sticky-chrome {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	z-index: 1040;
+	background: #fff;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.halchal-sticky-spacer {
+	display: none;
+	width: 100%;
+	pointer-events: none;
+}
+
+body.halchal-nav-compact .halchal-sticky-spacer {
+	display: block;
+}
+
+@media (max-width: 991.98px) {
+	.halchal-sticky-logo-bar,
+	body.halchal-nav-compact .halchal-sticky-logo-bar {
+		display: none !important;
+		max-height: 0 !important;
+		padding: 0 !important;
+		opacity: 0 !important;
+		pointer-events: none !important;
+	}
+
+	body.halchal-nav-compact .halchal-sticky-chrome {
+		position: sticky;
+		top: 0;
+		left: auto;
+		right: auto;
+		width: auto;
+		box-shadow: none;
+		background: transparent;
+	}
+
+	body.halchal-nav-compact .halchal-sticky-spacer {
+		display: none !important;
+		height: 0 !important;
+	}
+}

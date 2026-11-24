@@ -1,0 +1,480 @@
+/**
+ * Site-wide typography — consistent scale from header through footer.
+ * Tokens live in :root (headerSec.php). Sizes use px/calc from --font-size-base, not rem.
+ */
+
+/* ── Header top ── */
+.halchal-header-top-bar {
+	font-size: var(--hp-text-sm);
+}
+
+.halchal-header-top-social .halchal-search-toggle .fa,
+.halchal-header-top-social a,
+.halchal-header-top-social a .fa {
+	font-size: var(--hp-text-base);
+}
+
+/* ── Header stack: ticker, nav, trending — same readable size ── */
+.halchal-headline-ticker-label {
+	font-size: var(--hp-text-header-strip);
+}
+
+.halchal-headline-ticker-list a {
+	font-size: var(--hp-text-header-strip);
+	font-weight: 600;
+}
+
+.halchal-headline-ticker-list li + li::before {
+	font-size: var(--hp-text-sm);
+}
+
+.halchal-trending-today-label {
+	font-size: var(--hp-text-header-strip);
+	font-weight: 800;
+}
+
+.halchal-trending-today-sep {
+	font-size: var(--hp-text-sm);
+}
+
+.halchal-trending-today-tag {
+	font-size: var(--hp-text-header-strip);
+	font-weight: 600;
+}
+
+.halchal-main-navbar .navbar-nav .nav-link {
+	font-size: var(--font-size-nav);
+	font-weight: 600;
+}
+
+/* ── Mobile menu ── */
+.halchal-mobile-offcanvas .nav-link {
+	font-size: var(--font-size-nav);
+}
+
+.halchal-mobile-offcanvas .dropdown-item {
+	font-size: var(--hp-text-base);
+}
+
+/* ── Slider caption ── */
+.slider .carousel-caption > a {
+	font-size: var(--hp-text-md);
+}
+
+@media (max-width: 600px) {
+	.slider .carousel-caption > a {
+		font-size: var(--hp-text-base);
+	}
+}
+
+/* ── Sidebar tabs ── */
+.halchal-sidebar-tabs .halchal-sidebar-tabs-nav > li > a {
+	font-size: var(--hp-text-md);
+}
+
+.halchal-sidebar-tabs .news-title-list > li > a,
+.site-section .news-title-list > li > a {
+	display: flex !important;
+	align-items: flex-start;
+	gap: 0.45rem;
+	font-size: var(--hp-text-base) !important;
+	line-height: 1.45 !important;
+	padding: 10px 12px !important;
+	position: relative;
+	min-height: 44px;
+	box-sizing: border-box;
+}
+
+.halchal-sidebar-tabs .news-title-list > li > a:not(:empty)::before,
+.site-section .news-title-list > li > a:not(:empty)::before {
+	content: "\f101" !important;
+	font-family: FontAwesome !important;
+	position: static !important;
+	left: auto !important;
+	top: auto !important;
+	flex: 0 0 auto;
+	margin-top: 0.12em;
+	line-height: 1;
+	color: var(--hp-heading-color, var(--color-header-bg, #e85d04)) !important;
+}
+
+.halchal-sidebar-tabs .news-title-list > li > a:empty::before,
+.site-section .news-title-list > li > a:empty::before {
+	content: none !important;
+	display: none !important;
+}
+
+/* ── Homepage main content — body text from theme ── */
+.site-section,
+#main-content.site-section {
+	font-size: var(--font-size-base);
+	color: var(--color-body, #333);
+}
+
+.site-section p,
+.site-section .module > section,
+.site-section .module > section p,
+.site-section .box-news,
+.site-section .large-news,
+.site-section .halchal-flash-excerpt,
+.halchal-homepage {
+	color: var(--color-body, #333);
+}
+
+.site-section .box-news > h3,
+.site-section .box-news > h3 > a,
+.site-section .large-news > h3,
+.site-section .large-news > h3 > a {
+	color: var(--color-body, #333);
+}
+
+.site-section .box-news > h3 > a:hover,
+.site-section .box-news > h3 > a:focus,
+.site-section .large-news > h3 > a:hover,
+.site-section .large-news > h3 > a:focus {
+	color: var(--hp-heading-color, var(--color-header-bg, #e85d04)) !important;
+}
+
+.site-section .module > section p a,
+.site-section article p a,
+.site-section .module > section li a {
+	color: var(--color-link, #337ab7) !important;
+}
+
+.site-section .module > section p a:hover,
+.site-section .module > section p a:focus,
+.site-section article p a:hover,
+.site-section article p a:focus {
+	color: var(--color-link-hover, #23527c) !important;
+}
+
+.site-section .module > header:not(.sr-only) > h2,
+.site-section .module > header:not(.sr-only) > h2 span,
+.site-section .live-section-title,
+.site-section .halchal-shorts-module > header > h2,
+.site-section .halchal-video-stories-module > header > h2,
+.halchal-homepage .module > header > h2 {
+	font-size: var(--hp-text-section) !important;
+	line-height: 1.3 !important;
+}
+
+/* Section titles — single orange underline on the title text */
+.halchal-section-head,
+.site-section .module:not(.module-flash-news) > header:not(.sr-only),
+.halchal-homepage .module:not(.module-flash-news) > header:not(.sr-only),
+.site-section .halchal-shorts-module > header,
+.site-section .halchal-video-stories-module > header,
+#feedback-block > header {
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+	border: none !important;
+	border-bottom: none !important;
+	box-sizing: border-box;
+}
+
+.halchal-section-title,
+.halchal-section-head > h2,
+.halchal-section-head > h3,
+.site-section .module:not(.module-flash-news) > header > h2,
+.halchal-homepage .module:not(.module-flash-news) > header > h2,
+.site-section .halchal-shorts-module > header > h2,
+.site-section .halchal-video-stories-module > header > h2,
+#feedback-block > header > h2,
+.site-section .live-section-title {
+	display: inline-block !important;
+	margin: 0 !important;
+	padding: 0 0 8px !important;
+	border: none !important;
+	border-bottom: 3px solid var(--hp-heading-color, var(--color-header-bg, #e85d04)) !important;
+	border-radius: 0 !important;
+	font-size: var(--hp-text-section) !important;
+	font-weight: 700 !important;
+	line-height: 1.3 !important;
+	color: var(--hp-heading-color, var(--color-header-bg, #e85d04)) !important;
+	width: auto;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.halchal-section-title::before,
+.halchal-section-head > h2::before,
+.halchal-section-head > h3::before,
+.site-section .module:not(.module-flash-news) > header > h2::before,
+.halchal-homepage .module:not(.module-flash-news) > header > h2::before,
+.site-section .halchal-shorts-module > header > h2::before,
+.site-section .halchal-video-stories-module > header > h2::before,
+#feedback-block > header > h2::before,
+.site-section .live-section-title::before {
+	content: none !important;
+	display: none !important;
+}
+
+/* Second accent line — shorter than main underline (e.g. प्रदेश) */
+.halchal-section-title::after,
+.halchal-section-head > h2::after,
+.halchal-section-head > h3::after,
+.site-section .module:not(.module-flash-news) > header > h2::after,
+.halchal-homepage .module:not(.module-flash-news) > header > h2::after,
+.site-section .halchal-shorts-module > header > h2::after,
+.site-section .halchal-video-stories-module > header > h2::after,
+#feedback-block > header > h2::after,
+.site-section .live-section-title::after,
+.halchal-footer-uday .halchal-section-title::after,
+.halchal-footer-uday .footer-uday-heading::after {
+	content: "" !important;
+	display: block !important;
+	width: 42% !important;
+	min-width: 28px !important;
+	max-width: 72px !important;
+	height: 2px !important;
+	margin: 5px 0 0 !important;
+	padding: 0 !important;
+	background: var(--hp-heading-color, var(--color-header-bg, #e85d04)) !important;
+	border: none !important;
+	border-radius: 1px !important;
+	opacity: 0.88;
+}
+
+.site-section .module:not(.module-flash-news) > header > h2 span {
+	color: inherit !important;
+	border: none !important;
+	display: inline;
+}
+
+.site-section .module:not(.module-flash-news) > header > h2 a,
+.site-section .module:not(.module-flash-news) > header > h2 span > a {
+	color: inherit !important;
+}
+
+/* Beat style3.css (.module > header > h2 { border-bottom: 1px solid #ededed }) */
+.site-section .module:not(.module-flash-news) > header:not(.sr-only) > h2,
+.halchal-homepage .module:not(.module-flash-news) > header:not(.sr-only) > h2,
+.halchal-footer-uday .halchal-section-title,
+.halchal-footer-uday .footer-uday-heading {
+	border-bottom: 3px solid var(--hp-heading-color, var(--color-header-bg, #e85d04)) !important;
+}
+
+.site-section .module:not(.module-flash-news) > header:not(.sr-only) > h2 span,
+.halchal-homepage .module:not(.module-flash-news) > header:not(.sr-only) > h2 span {
+	border-bottom: none !important;
+	padding-bottom: 0 !important;
+}
+
+.site-section .box-news > h3,
+.site-section .box-news > h3 > a,
+.site-section .halchal-video-stories-row .halchal-video-story-card > h3,
+.site-section .halchal-video-stories-row .halchal-video-story-card > h3 > a {
+	font-size: var(--hp-text-card) !important;
+	line-height: 1.4 !important;
+}
+
+.site-section .large-news > h3,
+.site-section .large-news > h3 > a,
+.site-section .large-news > h3.title-lg,
+.site-section .large-news > h3.title-lg > a {
+	font-size: var(--hp-text-xl) !important;
+	line-height: 1.3 !important;
+}
+
+.site-section .large-news > h4,
+.site-section .large-news > h4 > a {
+	font-size: var(--hp-text-md) !important;
+}
+
+.site-section .box-news > time,
+.site-section .large-news > time,
+.site-section .halchal-video-stories-row .halchal-video-story-card > time,
+.site-section .box-news > span.tag,
+.site-section .box-news > a.tag {
+	font-size: var(--hp-text-meta) !important;
+}
+
+/* Featured flash block — large hero headline (ribbon + vertical bar) */
+.site-section .module-flash-news > header > h2 {
+	font-size: var(--hp-text-flash-hero, 50px) !important;
+	line-height: 1.2 !important;
+	font-weight: 700 !important;
+	margin: 0.35em 0 0.15em;
+	padding: 0;
+}
+
+.site-section .module-flash-news > header > h2 > a {
+	font-size: inherit !important;
+	line-height: inherit !important;
+	font-weight: inherit !important;
+	color: var(--hp-heading-color, var(--color-header-bg, #e85d04)) !important;
+	text-decoration: none !important;
+}
+
+.site-section .module-flash-news > header > h2::before {
+	content: '';
+	display: inline-block;
+	width: var(--hp-heading-bar-width, 4px);
+	height: 0.9em;
+	min-height: 36px;
+	margin-right: 14px;
+	vertical-align: middle;
+	background: var(--hp-heading-color, var(--color-header-bg, #e85d04));
+	font-family: inherit;
+}
+
+.site-section .module-flash-news > header span.ribbon,
+.site-section .module-detail .news-detail-ribbon-wrap span.ribbon {
+	display: inline-block;
+	background: var(--color-header-bg, #e85d04) !important;
+	color: #fff !important;
+	font-size: var(--hp-text-md, 16px) !important;
+	font-weight: 700;
+	line-height: 1.3;
+	padding: 0.4em 0.9em;
+}
+
+.site-section .module-flash-news > header > h4 {
+	font-size: var(--hp-text-xl, 20px) !important;
+	line-height: 1.35 !important;
+	margin: 0.25em 0 0.5em;
+}
+
+.site-section .halchal-flash-excerpt,
+.halchal-flash-excerpt {
+	font-size: var(--hp-text-lg) !important;
+	line-height: 1.5 !important;
+}
+
+.site-section .module-flash-news > section > p {
+	font-size: var(--hp-text-lg) !important;
+	line-height: 1.5 !important;
+}
+
+/* ── Shorts / video modules ── */
+.site-section .halchal-shorts-card-caption {
+	font-size: var(--hp-text-sm) !important;
+	line-height: 1.35 !important;
+}
+
+.site-section .halchal-shorts-module > header > h2 {
+	font-size: var(--hp-text-section) !important;
+}
+
+/* ── Live score widget ── */
+.udaypost-live-score-title {
+	font-size: var(--hp-text-base) !important;
+}
+
+.udaypost-live-score-meta {
+	font-size: var(--hp-text-sm) !important;
+}
+
+.udaypost-live-score-team-name {
+	font-size: var(--hp-text-sm) !important;
+}
+
+.udaypost-live-score-runs {
+	font-size: var(--hp-text-md) !important;
+}
+
+.udaypost-live-score-summary,
+.udaypost-live-score-refresh {
+	font-size: var(--hp-text-sm) !important;
+}
+
+/* ── Footer (sizes in halchal-footer.css; ensure body text not shrunk by global rules) ── */
+.halchal-footer-uday .footer-uday-line,
+.halchal-footer-uday .footer-uday-reg {
+	color: var(--color-body, #4a6278) !important;
+}
+
+.halchal-footer-uday .footer-uday-org-name {
+	color: var(--footer-text, #1e3a52) !important;
+}
+
+/* ── Update banner (if in page) ── */
+.trending-update-wrap .update-banner-slide a {
+	font-size: var(--hp-text-base);
+}
+
+/* ── Mobile tweaks ── */
+@media (max-width: 767px) {
+	.halchal-headline-ticker-label,
+	.halchal-headline-ticker-list a,
+	.halchal-trending-today-tag {
+		font-size: var(--hp-text-base);
+	}
+
+	.halchal-trending-today-label {
+		font-size: var(--hp-text-md);
+	}
+
+	.halchal-main-navbar .navbar-nav .nav-link {
+		font-size: var(--hp-text-base);
+	}
+
+	.halchal-section-title,
+	.halchal-section-head > h2,
+	.halchal-section-head > h3,
+	.site-section .module > header > h2,
+	.site-section .live-section-title,
+	#feedback-block > header > h2 {
+		font-size: var(--hp-text-section) !important;
+	}
+
+	.site-section .large-news > h3,
+	.site-section .large-news > h3 > a {
+		font-size: var(--hp-text-lg) !important;
+	}
+
+	.site-section .halchal-flash-excerpt {
+		font-size: var(--hp-text-base) !important;
+	}
+
+	.site-section .module-flash-news > header > h2,
+	.site-section .module-flash-news > header > h2 > a {
+		font-size: clamp(28px, 8vw, 38px) !important;
+	}
+
+	.site-section .module-flash-news > header > h2::before {
+		min-height: 28px;
+		margin-right: 10px;
+	}
+
+	.site-section .module-flash-news > header > h4 {
+		font-size: var(--hp-text-lg, 17px) !important;
+	}
+}
+
+/* Inline media from news editor (image / video / PDF embeds) */
+.news-detail-content img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+	margin: 1rem auto;
+}
+.news-detail-content .halchal-video-embed,
+.news-detail-content .halchal-pdf-embed {
+	margin: 1.25rem 0;
+	max-width: 100%;
+}
+.news-detail-content .halchal-video-embed iframe,
+.news-detail-content .halchal-pdf-embed iframe {
+	width: 100%;
+	border: 0;
+	display: block;
+}
+.news-detail-content .halchal-video-embed video {
+	width: 100%;
+	max-height: 70vh;
+	display: block;
+}
+.news-detail-content .halchal-pdf-embed p {
+	margin: 0.5rem 0 0;
+	font-size: 0.95em;
+}
+.news-detail-content iframe {
+	max-width: 100%;
+}
+.news-detail-content video {
+	width: 100%;
+	max-height: 70vh;
+	display: block;
+	margin: 1rem auto;
+}

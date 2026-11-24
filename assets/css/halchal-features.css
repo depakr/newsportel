@@ -1,0 +1,231 @@
+/**
+ * Shared typography for feature modules (gold, forex, rashifal, WC, live score).
+ * Uses --halchal-feature-fs-* tokens from Site Setup theme (headerSec.php).
+ */
+.halchal-metal-page,
+.halchal-rashifal-page,
+.halchal-forex-page,
+.halchal-weather-page,
+.halchal-fuel-page,
+.halchal-nepse-page,
+.halchal-patro-page,
+.halchal-survey-page,
+.halchal-wc-page,
+.halchal-wc-strip-wrap,
+.udaypost-live-score-wrap {
+	font-family: var(--font-body, "Ek Mukta", "Noto Sans Devanagari", sans-serif);
+	font-size: calc(var(--halchal-feature-fs-base) + 3px);
+	line-height: var(--halchal-feature-line);
+	color: var(--halchal-feature-text);
+}
+
+/* Utility modules — readable body text (fuel, NEPSE, patro) */
+.halchal-fuel,
+.halchal-nepse,
+.halchal-patro {
+	font-size: var(--halchal-feature-fs-md);
+	line-height: 1.55;
+}
+
+.halchal-metal-page .module header h1,
+.halchal-rashifal-page .module header h1,
+.halchal-forex-page .module header h1,
+.halchal-weather-page .module header h1,
+.halchal-fuel-page .module header h1,
+.halchal-nepse-page .module header h1,
+.halchal-patro-page .module header h1 {
+	font-size: var(--halchal-feature-fs-page);
+	font-weight: 700;
+	line-height: var(--halchal-feature-line-tight);
+}
+
+.halchal-forex-page .module header h1 .halchal-fx-title-en {
+	font-weight: 600;
+	font-size: 0.72em;
+	letter-spacing: 0.06em;
+	opacity: 0.9;
+}
+
+.halchal-metal-page .module header h1 .halchal-metal-title-en {
+	font-weight: 600;
+	font-size: 0.72em;
+	letter-spacing: 0.06em;
+	opacity: 0.9;
+}
+
+.halchal-metal-page-head__title,
+.halchal-rf-headbar__title,
+.halchal-fx-page-head__title,
+.halchal-wx-page-head__title {
+	font-size: var(--halchal-feature-fs-section) !important;
+	line-height: var(--halchal-feature-line-tight);
+}
+
+.halchal-metal-page-head__intro,
+.halchal-rf-headbar__intro,
+.halchal-fx-page-head__intro,
+.halchal-wx-page-head__intro {
+	font-size: var(--halchal-feature-fs-md) !important;
+	line-height: var(--halchal-feature-line);
+}
+
+/* Tables & cards — readable body */
+.halchal-metal-price-table__en,
+.halchal-fx-table__name,
+.halchal-rf-card__body p {
+	font-size: var(--halchal-feature-fs-md);
+}
+
+.halchal-metal-price-table__np,
+.halchal-fx-source__line,
+.halchal-rf-source__line,
+.halchal-metal-source__line {
+	font-size: var(--halchal-feature-fs-sm);
+}
+
+.halchal-metal-price-table__val,
+.halchal-fx-table__val {
+	font-size: var(--halchal-feature-fs-price);
+}
+
+.halchal-rf-card__name {
+	font-size: var(--halchal-feature-fs-lg);
+}
+
+/* Form controls — touch-friendly */
+.halchal-metal-date-input,
+.halchal-fx-filter-form input[type="date"],
+.halchal-rf-tabs-mobile__select,
+.halchal-metal-chart-picker__select,
+.halchal-fx-chart-picker select,
+.btn-halchal-primary,
+.btn-halchal-fx-primary {
+	font-size: var(--halchal-feature-fs-md) !important;
+	min-height: var(--halchal-feature-touch);
+}
+
+.halchal-metal-share__btn,
+.halchal-fx-share-block__btn,
+.halchal-feature-share__btn,
+.halchal-rf-tabs__btn {
+	font-size: var(--halchal-feature-fs-md);
+	min-height: 38px;
+	padding: 0.45rem 1rem;
+}
+
+/* SVG chart labels */
+.halchal-metal-chart-title,
+.halchal-fx-chart-title {
+	font-size: var(--halchal-feature-fs-chart-title) !important;
+}
+
+.halchal-metal-chart-axis-y,
+.halchal-metal-chart-axis-x,
+.halchal-metal-chart-axis-label,
+.halchal-fx-chart-axis-y,
+.halchal-fx-chart-axis-x {
+	font-size: var(--halchal-feature-fs-chart-axis) !important;
+}
+
+@media (max-width: 575px) {
+	.halchal-metal-page,
+	.halchal-rashifal-page,
+	.halchal-forex-page,
+	.halchal-wc-page {
+		font-size: var(--halchal-feature-fs-md);
+	}
+
+	.halchal-metal-price-table td,
+	.halchal-fx-table td {
+		padding: 0.95rem 0.85rem;
+	}
+}
+
+/* Shared feature share bar (fuel, NEPSE, patro, etc.) */
+.halchal-feature-share {
+	margin: 1rem 0 1.25rem;
+	padding: 1rem 1.1rem;
+	background: var(--halchal-feature-surface);
+	border: 1px solid var(--halchal-feature-border);
+	border-radius: var(--halchal-feature-radius);
+	box-shadow: var(--halchal-feature-shadow);
+}
+
+.halchal-feature-share__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1rem;
+}
+
+.halchal-feature-share__label {
+	display: block;
+	font-size: var(--halchal-feature-fs-lg);
+	font-weight: 800;
+	color: var(--halchal-feature-text);
+}
+
+.halchal-feature-share__sub {
+	display: block;
+	margin-top: 0.2rem;
+	font-size: var(--halchal-feature-fs-md);
+	color: var(--halchal-feature-muted);
+	line-height: 1.45;
+	max-width: 28rem;
+}
+
+.halchal-feature-share__btns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.halchal-feature-share__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	padding: 0.5rem 0.85rem;
+	border: 0;
+	border-radius: 999px;
+	color: #fff;
+	font-size: var(--halchal-feature-fs-sm);
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	min-height: 36px;
+	transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.halchal-feature-share__btn i {
+	font-size: 1.1rem;
+}
+
+.halchal-feature-share__btn--fb { background: #1877f2; }
+.halchal-feature-share__btn--x { background: #0f1419; }
+.halchal-feature-share__btn--wa { background: #25d366; }
+.halchal-feature-share__btn--copy { background: #475569; }
+.halchal-feature-share__btn--copy.is-copied { background: #0d9488; }
+
+.halchal-feature-share__btn:hover,
+.halchal-feature-share__btn:focus {
+	color: #fff;
+	opacity: 0.92;
+	transform: translateY(-1px);
+}
+
+@media (max-width: 575px) {
+	.halchal-feature-share__top {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.halchal-feature-share__btns {
+		justify-content: stretch;
+	}
+
+	.halchal-feature-share__btn {
+		flex: 1 1 calc(50% - 0.25rem);
+	}
+}

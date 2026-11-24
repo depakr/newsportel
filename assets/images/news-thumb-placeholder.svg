@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="News image">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="0" y="0" width="640" height="6" fill="#e85d04"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3">
+    <rect x="220" y="88" width="200" height="140" rx="12"/>
+    <circle cx="268" cy="132" r="18" fill="#ffffff" fill-opacity="0.2" stroke="none"/>
+    <path d="M220 198 L290 148 L340 178 L420 118 L420 228 L220 228 Z" fill="#ffffff" fill-opacity="0.12" stroke="none"/>
+  </g>
+  <text x="320" y="268" text-anchor="middle" fill="#ffffff" fill-opacity="0.88" font-family="system-ui, sans-serif" font-size="22" font-weight="600">8.>>0 5?</text>
+  <text x="320" y="298" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="14">News thumbnail</text>
+</svg>

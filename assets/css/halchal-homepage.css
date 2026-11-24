@@ -1,0 +1,662 @@
+/**
+ * Homepage: headline ticker, video strip, slider placeholder, sidebar stack.
+ */
+
+/* Module section titles — same orange + 24px as category blocks (प्रदेश, etc.) */
+.module > header > h2,
+.module > header > h2 span {
+	color: var(--color-header-bg, #e85d04) !important;
+	font-size: var(--hp-text-section, 20px);
+	font-weight: bold;
+	line-height: 1.25;
+	margin: 0;
+	padding: 0;
+}
+
+.module > header > h2 a,
+.module > header > h2 span > a {
+	color: var(--color-header-bg, #e85d04) !important;
+	text-decoration: none !important;
+	float: none;
+}
+
+.module > header > h2 a:hover,
+.module > header > h2 a:focus,
+.module > header > h2 span > a:hover,
+.module > header > h2 span > a:focus {
+	color: var(--color-primary, #c45c00) !important;
+	text-decoration: none !important;
+}
+
+/* Flash news hero — size in halchal-typography.css (--hp-text-flash-hero: 50px) */
+.module-flash-news > header > h2 > a:hover,
+.module-flash-news > header > h2 > a:focus {
+	color: var(--color-primary, #c45c00) !important;
+	text-decoration: none !important;
+}
+
+/* Headline ticker — sits directly above orange navbar */
+.halchal-nav-stack {
+	margin: 0;
+	padding: 0;
+}
+
+.halchal-nav-stack .header-bottom {
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+}
+
+/* Header strips — same container width as logo + ad row */
+.halchal-header-align-container {
+	width: 100%;
+	padding-left: 15px;
+	padding-right: 15px;
+}
+
+.halchal-header-align-inner {
+	width: 100%;
+	min-width: 0;
+}
+
+/* Full-width bar backgrounds (not only the inner column) */
+.halchal-nav-stack .header-bottom {
+	background: var(--color-header-bg, #e67e22) !important;
+}
+
+.halchal-nav-stack .header-bottom .halchal-main-navbar {
+	background: transparent;
+}
+
+.halchal-header-strip-label {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.35rem;
+	flex: 0 0 auto;
+}
+
+.halchal-headline-ticker-label {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	align-self: stretch;
+	margin: 0;
+	padding: 0 16px;
+	min-width: 62px;
+	box-sizing: border-box;
+}
+
+.halchal-nav-stack .header-bottom {
+	margin-bottom: 0;
+}
+
+.halchal-nav-stack .header-bottom .navbar {
+	margin-bottom: 0;
+}
+
+/* Navbar: flush with container edges (no extra container-fluid inset) */
+.halchal-nav-stack .halchal-main-navbar {
+	padding: 0;
+}
+
+.halchal-nav-stack .halchal-main-navbar > .container-fluid {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	display: flex;
+	align-items: center;
+	min-height: var(--hp-header-strip-min-h, 46px);
+}
+
+.halchal-nav-stack .halchal-main-navbar .navbar-collapse {
+	display: flex !important;
+	align-items: center;
+	flex-grow: 1;
+}
+
+.halchal-nav-stack .halchal-main-navbar .navbar-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	align-content: center;
+	gap: 0 2px;
+	margin: 0;
+	min-height: var(--hp-header-strip-min-h, 46px);
+}
+
+.halchal-nav-stack .halchal-main-navbar .navbar-nav > .nav-item {
+	display: flex;
+	align-items: center;
+	align-self: stretch;
+	margin: 0;
+}
+
+.halchal-nav-stack .halchal-main-navbar .navbar-nav > .nav-item > .nav-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	align-self: stretch;
+	height: 100%;
+	min-height: var(--hp-header-strip-min-h, 46px);
+	margin: 0;
+	padding-top: var(--hp-header-strip-py, 11px);
+	padding-bottom: var(--hp-header-strip-py, 11px);
+	padding-left: 0.9rem;
+	padding-right: 0.9rem;
+	line-height: 1.35;
+	border-radius: 0;
+	box-sizing: border-box;
+}
+
+.halchal-nav-stack .halchal-main-navbar .navbar-nav > .nav-item.active > .nav-link,
+.halchal-nav-stack .halchal-main-navbar .navbar-nav > .nav-item.active > .nav-link:hover {
+	background: rgba(255, 255, 255, 0.15);
+}
+
+/* Utility strip — own section after main navbar (not inside navbar) */
+.halchal-nav-stack .halchal-utility-strip {
+	background: #fff;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+	margin: 0;
+	padding: 0;
+}
+
+.halchal-utility-list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px 12px;
+	width: 100%;
+	margin: 0;
+	padding: 10px 0 11px;
+	list-style: none;
+}
+
+.halchal-utility-scroll {
+	width: 100%;
+}
+
+.halchal-utility-item {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+}
+
+.halchal-utility-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	min-height: 36px;
+	min-width: 5rem;
+	padding: 0.45rem 0.95rem;
+	border: 1px solid var(--color-header-bg, #e67e22);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--color-header-bg, #e67e22) !important;
+	font-weight: 700;
+	font-size: var(--font-size-nav, 15px);
+	line-height: 1.25;
+	white-space: normal;
+	text-decoration: none !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.halchal-utility-link.dropdown-toggle::after {
+	margin-left: 0.4rem;
+	vertical-align: middle;
+}
+
+.halchal-utility-item.is-active > .halchal-utility-link,
+.halchal-utility-link:hover,
+.halchal-utility-link:focus {
+	background: var(--color-header-bg, #e67e22);
+	border-color: var(--color-header-bg, #e67e22);
+	color: var(--color-on-primary, #fff) !important;
+	text-decoration: none !important;
+}
+
+.halchal-utility-dropdown {
+	min-width: 11rem;
+	border-radius: 8px;
+	border-color: rgba(0, 0, 0, 0.1);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 991.98px) {
+	.halchal-utility-scroll {
+		overflow-x: auto;
+		overflow-y: hidden;
+		-webkit-overflow-scrolling: touch;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+		touch-action: pan-x;
+	}
+
+	.halchal-utility-scroll::-webkit-scrollbar {
+		display: none;
+		height: 0;
+		width: 0;
+	}
+
+	.halchal-nav-stack .halchal-utility-strip .halchal-header-align-container {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.halchal-utility-list {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		align-items: stretch;
+		width: max-content;
+		min-width: 100%;
+		gap: 8px;
+		padding: 8px 12px 9px;
+		box-sizing: border-box;
+	}
+
+	.halchal-utility-item {
+		flex: 0 0 auto;
+	}
+
+	.halchal-utility-link {
+		min-width: 0;
+		min-height: 34px;
+		padding: 0.4rem 0.85rem;
+		font-size: 14px;
+		white-space: nowrap;
+	}
+}
+
+@media (min-width: 992px) {
+	.halchal-utility-list {
+		justify-content: center;
+	}
+}
+
+/* Headline ticker — strip 1 */
+.halchal-headline-ticker-wrap {
+	background: #fff;
+	border-top: none;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	line-height: 1.3;
+}
+
+/* आजको चर्चामा — strip 3 below navbar */
+.halchal-trending-today-wrap {
+	background: #fff;
+	border-bottom: 2px solid var(--color-header-bg, #e67e22);
+	border-top: 1px solid rgba(0, 0, 0, 0.06);
+	margin: 0;
+	padding: 0;
+}
+
+.halchal-trending-today {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem var(--hp-header-strip-gap-x, 14px);
+	min-height: var(--hp-header-strip-min-h, 46px);
+	padding: var(--hp-header-strip-py, 11px) 0;
+	box-sizing: border-box;
+}
+
+.halchal-trending-today-label {
+	flex: 0 0 auto;
+	color: var(--color-header-bg, #e85d04) !important;
+	font-size: var(--hp-text-header-strip, 16px);
+	font-weight: 800;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.halchal-trending-today-sep {
+	flex: 0 0 auto;
+	color: #888;
+	font-weight: 700;
+	font-size: var(--hp-text-sm, 14px);
+	line-height: 1;
+}
+
+.halchal-trending-today-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem 1.1rem;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.halchal-trending-today-tag {
+	color: var(--color-header-bg, #e85d04) !important;
+	font-weight: 600;
+	font-size: var(--hp-text-header-strip, 16px);
+	line-height: 1.35;
+	text-decoration: none;
+	white-space: nowrap;
+	padding: 3px 2px;
+}
+
+.halchal-trending-today-tag:hover,
+.halchal-trending-today-tag:focus {
+	color: var(--color-primary, #c45c00) !important;
+	text-decoration: none !important;
+}
+
+/* Update banner block below header stack */
+.trending-update-wrap--below-header {
+	margin-top: 12px;
+	margin-bottom: 12px;
+}
+
+@media (max-width: 767px) {
+	.halchal-trending-today {
+		min-height: 42px;
+		padding: 9px 0;
+		gap: 0.4rem 10px;
+	}
+
+	.halchal-trending-today-sep {
+		display: none;
+	}
+
+	.halchal-trending-today-tags {
+		width: 100%;
+		gap: 0.35rem 0.85rem;
+	}
+}
+
+.halchal-headline-ticker {
+	display: flex;
+	align-items: stretch;
+	min-height: var(--hp-header-strip-min-h, 46px);
+	margin: 0;
+	box-sizing: border-box;
+}
+
+.halchal-headline-ticker-label {
+	position: relative;
+	display: flex;
+	align-items: center;
+	align-self: stretch;
+	margin: 0;
+	box-sizing: border-box;
+	font-weight: 800;
+	font-size: var(--hp-text-header-strip, 16px);
+	line-height: 1.35;
+	color: #fff !important;
+	background: var(--color-header-bg, #e67e22);
+	border-top: none;
+	white-space: nowrap;
+}
+
+.halchal-headline-ticker-label::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: var(--color-header-bg, #e67e22);
+	pointer-events: none;
+}
+
+.halchal-headline-ticker-track {
+	flex: 1 1 auto;
+	min-width: 0;
+	align-self: stretch;
+	overflow: hidden;
+	background: #fff;
+	display: flex;
+	align-items: center;
+	padding: 0 10px 0 8px;
+	box-sizing: border-box;
+}
+
+.halchal-headline-ticker-scroll {
+	width: 100%;
+	overflow: hidden;
+}
+
+.halchal-headline-ticker-list {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	min-height: 1.25em;
+	animation: halchal-ticker-scroll var(--halchal-ticker-duration, 24s) linear infinite;
+}
+
+.halchal-headline-ticker-list:hover {
+	animation-play-state: paused;
+}
+
+.halchal-headline-ticker-list li {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+}
+
+.halchal-headline-ticker-list li + li::before {
+	content: '•';
+	margin: 0 var(--hp-header-strip-gap-x, 14px);
+	color: #bbb;
+	font-size: var(--hp-text-sm, 14px);
+}
+
+.halchal-headline-ticker-list a {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 6px;
+	color: #333 !important;
+	font-weight: 600;
+	font-size: var(--hp-text-header-strip, 16px);
+	line-height: 1.35;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.halchal-headline-ticker-list a:hover,
+.halchal-headline-ticker-list a:focus {
+	color: var(--color-header-bg, #e67e22) !important;
+	text-decoration: none !important;
+}
+
+@keyframes halchal-ticker-scroll {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+@media (max-width: 767px) {
+	.halchal-headline-ticker,
+	.halchal-nav-stack .halchal-main-navbar .navbar-nav,
+	.halchal-nav-stack .halchal-main-navbar .navbar-nav > .nav-item > .nav-link {
+		min-height: 42px;
+	}
+
+	.halchal-headline-ticker-label {
+		font-size: var(--hp-text-base, 15px);
+		padding: 0 12px;
+		min-width: 54px;
+	}
+
+	.halchal-headline-ticker-track {
+		padding: 0 8px 0 6px;
+	}
+
+	.halchal-headline-ticker-list a {
+		font-size: var(--hp-text-base, 15px);
+	}
+
+	.halchal-headline-ticker-list li + li::before {
+		margin: 0 10px;
+	}
+}
+
+/* Video stories — same module header as category blocks; stacked thumb grid */
+.halchal-video-stories-module > section {
+	padding: 0 10px 10px;
+}
+
+.halchal-video-stories-row {
+	margin-left: -8px;
+	margin-right: -8px;
+}
+
+.halchal-video-stories-row > [class*="col-"] {
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+.halchal-video-stories-row .halchal-video-story-card.box-news {
+	margin-top: 10px;
+	padding: 0;
+	border: none;
+}
+
+.halchal-video-stories-row .halchal-video-story-card > figure {
+	float: none;
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	max-height: none;
+	margin: 0 0 10px;
+	overflow: hidden;
+	background: #111;
+}
+
+.halchal-video-stories-row .halchal-video-story-card > figure .news-video-thumb-link {
+	width: 100%;
+	height: 100%;
+	min-height: 100%;
+}
+
+.halchal-video-stories-row .halchal-video-story-card > h3 {
+	font-size: var(--hp-text-card, 16px);
+	line-height: 1.35;
+	margin: 0 0 6px;
+	font-weight: bold;
+}
+
+.halchal-video-stories-row .halchal-video-story-card > time {
+	margin: 0;
+	font-size: var(--hp-text-meta, 13px);
+}
+
+/* Slider empty state */
+.halchal-slider-placeholder {
+	min-height: 220px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #f5f5f5;
+	border: 1px dashed #ccc;
+	border-radius: 4px;
+	padding: 24px;
+}
+
+.halchal-slider-placeholder-text {
+	margin: 0;
+	text-align: center;
+	color: #555;
+	font-size: 15px;
+	max-width: 420px;
+}
+
+@media (min-width: 992px) {
+	.halchal-home-sidebar .tab-content > .active {
+		max-height: 280px;
+	}
+}
+
+/* Main grid — sidebar ad (Ordering 1) full height beside slider + tabs */
+.halchal-main-grid-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+}
+
+.halchal-main-grid-ad-col {
+	display: flex;
+	flex-direction: column;
+}
+
+.halchal-main-grid-ad-inner {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	width: 100%;
+}
+
+.halchal-sidebar-ad-slot {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-height: 280px;
+}
+
+.halchal-sidebar-ad-block {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	margin: 0 !important;
+}
+
+.halchal-sidebar-ad-block > a {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: stretch;
+	width: 100%;
+	min-height: 280px;
+}
+
+.halchal-sidebar-ad-block img {
+	width: 100%;
+	height: 100%;
+	min-height: 280px;
+	max-height: 520px;
+	object-fit: contain;
+	object-position: center top;
+	display: block;
+}
+
+.halchal-sidebar-ad-block iframe,
+.halchal-sidebar-ad-block object,
+.halchal-sidebar-ad-block embed {
+	max-width: 100%;
+}
+
+@media (max-width: 991px) {
+	.halchal-main-grid-ad-col {
+		margin-top: 0;
+	}
+
+	.halchal-sidebar-ad-slot,
+	.halchal-sidebar-ad-block > a,
+	.halchal-sidebar-ad-block img {
+		min-height: 120px;
+		max-height: 200px;
+	}
+}

@@ -1,0 +1,84 @@
+{
+  "exams": [
+    {
+      "key": "see",
+      "name_np": "SEE (कक्षा १०)",
+      "name_en": "Secondary Education Examination",
+      "board_np": "राष्ट्रिय परीक्षा बोर्ड (NEB)",
+      "status": "active",
+      "check_hint_np": "प्रतीक नम्बर र जन्म मिति चाहिन्छ"
+    },
+    {
+      "key": "grade12",
+      "name_np": "कक्षा १२ (+२)",
+      "name_en": "Grade XII / NEB",
+      "board_np": "राष्ट्रिय परीक्षा बोर्ड (NEB)",
+      "status": "active",
+      "check_hint_np": "प्रतीक नम्बर र जन्म मिति चाहिन्छ"
+    },
+    {
+      "key": "grade11",
+      "name_np": "कक्षा ११",
+      "name_en": "Grade XI",
+      "board_np": "राष्ट्रिय परीक्षा बोर्ड (NEB)",
+      "status": "active",
+      "check_hint_np": "प्रतीक नम्बर र जन्म मिति चाहिन्छ"
+    },
+    {
+      "key": "bce",
+      "name_np": "स्नातक तह (Bachelor)",
+      "name_en": "Tribhuvan University / University Exams",
+      "board_np": "त्रिभुवन विश्वविद्यालय / सम्बन्धित विश्वविद्यालय",
+      "status": "active",
+      "check_hint_np": "विश्वविद्यालयको आधिकारिक पोर्टल प्रयोग गर्नुहोस्"
+    }
+  ],
+  "websites": [
+    {"exam_key": "see", "name_np": "NEB SEE (आधिकारिक)", "url": "https://www.see.gov.np/", "official": true},
+    {"exam_key": "see", "name_np": "राष्ट्रिय परीक्षा बोर्ड", "url": "https://www.neb.gov.np/", "official": true},
+    {"exam_key": "see", "name_np": "नेपाल टेलिकम SEE", "url": "https://see.ntc.net.np/", "official": true},
+    {"exam_key": "see", "name_np": "कान्तिपुर", "url": "https://results.ekantipur.com/", "official": false},
+    {"exam_key": "see", "name_np": "EduSanjal", "url": "https://see.edusanjal.com/", "official": false},
+    {"exam_key": "grade12", "name_np": "NEB नतिजा", "url": "https://www.neb.gov.np/", "official": true},
+    {"exam_key": "grade12", "name_np": "NTC नतिजा", "url": "https://neb.ntc.net.np/", "official": true},
+    {"exam_key": "bce", "name_np": "TU परीक्षा नियन्त्रण", "url": "https://www.tuexam.edu.np/", "official": true}
+  ],
+  "sms": [
+    {"exam_key": "see", "provider_np": "नेपाल टेलिकम", "format_np": "SEE [space] प्रतीक नम्बर", "number": "1600", "note_np": "NTC मात्र"},
+    {"exam_key": "see", "provider_np": "जानकी टेक्नोलोजी", "format_np": "SEE [space] प्रतीक नम्बर", "number": "35001", "note_np": ""},
+    {"exam_key": "see", "provider_np": "Ambition Guru", "format_np": "SEE [space] प्रतीक नम्बर", "number": "31069", "note_np": ""},
+    {"exam_key": "grade12", "provider_np": "नेपाल टेलिकम", "format_np": "NEB [space] प्रतीक नम्बर", "number": "1600", "note_np": "प्रकाशन अवधिमा मात्र"}
+  ],
+  "ivr": [
+    {"exam_key": "see", "provider_np": "नेपाल टेलिकम", "number": "1600", "note_np": "आवाज सेवा (IVR) — नतिजा प्रकाशन अवधिमा"},
+    {"exam_key": "see", "provider_np": "नेपाल टेलिकम USSD", "number": "1600", "note_np": "मोबाइल USSD"}
+  ],
+  "notices": [
+    {
+      "title_np": "SEE नतिजा SMS, IVR र वेबसाइटमार्फत हेर्न सकिने — NEB सूचना",
+      "date": "2026-05-10",
+      "exam_key": "see",
+      "url": "https://www.neb.gov.np/",
+      "source_np": "राष्ट्रिय परीक्षा बोर्ड"
+    },
+    {
+      "title_np": "कक्षा १२ नतिजा प्रकाशन सम्बन्धी सूचना — आधिकारिक वेबसाइट र SMS मार्फत",
+      "date": "2026-04-15",
+      "exam_key": "grade12",
+      "url": "https://www.neb.gov.np/",
+      "source_np": "राष्ट्रिय परीक्षा बोर्ड"
+    },
+    {
+      "title_np": "पूरक / ग्रेड सुधार परीक्षा नतिजा — अनलाइन आवेदन र पुनः मूल्याङ्कन मिति",
+      "date": "2026-07-07",
+      "exam_key": "see",
+      "url": "https://www.neb.gov.np/",
+      "source_np": "राष्ट्रिय परीक्षा बोर्ड"
+    }
+  ],
+  "tips_np": [
+    "नतिजा हेर्दा प्रतीक नम्बर एडमिट कार्ड जस्तै लेख्नुहोस् — अक्षर/स्पेस नबद्लिनुहोस्।",
+    "अनलाइन नतिजा अस्थायी हो; मूल ग्रेडशिट विद्यालयबाट लिनुपर्छ।",
+    "आधिकारिक सूचना नआएसम्म अनाधिकारिक लिंकमा व्यक्तिगत विवरण नदिनुहोस्।"
+  ]
+}

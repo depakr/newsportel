@@ -1,0 +1,41 @@
+# Live / local secrets (copy from config.sample.php or config.xampp.php)
+system/config.php
+
+# License lock is host-specific
+system/license.lock
+system/license.log
+
+# Local DB dumps / exports
+freshdb/
+exports/*.json
+!exports/.gitkeep
+
+# Uploaded media (keep on server / restore separately)
+uploads/news/images/*
+!uploads/news/images/.gitkeep
+uploads/news/files/*
+!uploads/news/files/.gitkeep
+uploads/epaper/*
+!uploads/epaper/.gitkeep
+uploads/ad/*
+!uploads/ad/.gitkeep
+uploads/**
+!uploads/**/
+!uploads/**/.gitkeep
+
+# Cache (rebuild on server)
+cache/*.json
+!cache/.htaccess
+
+# Archives / logs
+*.zip
+halchal.zip
+error_log
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

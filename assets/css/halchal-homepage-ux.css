@@ -1,0 +1,246 @@
+/**
+ * Homepage UX — spacing rhythm, cards, accessibility, component polish.
+ * Works with admin layout sections and existing Halchal partials.
+ */
+
+:root {
+	--hp-section-gap: 20px;
+	--hp-block-radius: 4px;
+	--hp-card-radius: 8px;
+	--hp-focus-ring: 2px solid var(--color-header-bg, #e85d04);
+	--hp-muted: rgba(0, 0, 0, 0.62);
+}
+
+/* Vertical rhythm inside main content */
+.site-section {
+	padding-top: 4px;
+	padding-bottom: 24px;
+}
+
+.site-section > .container > .bg-light-gray.padding,
+.site-section > .container > .bg-light-gray.padding.margin-top {
+	margin-top: var(--hp-section-gap) !important;
+	margin-bottom: var(--hp-section-gap) !important;
+}
+
+.site-section > .container > .bg-light-gray.padding:first-child,
+.site-section > .container > .margin-top:first-child {
+	margin-top: 12px !important;
+}
+
+/* Module headers — align with category blocks */
+.site-section .module > header {
+	margin-bottom: 8px;
+}
+
+.site-section .module > header > h2 {
+	margin: 0;
+}
+
+.site-section .module > header > h2 a {
+	text-decoration: none !important;
+}
+
+/* News cards — clearer affordance */
+.site-section .box-news h3 a,
+.site-section .large-news h3 a {
+	transition: color 0.15s ease;
+}
+
+.site-section .box-news h3 a,
+.site-section .box-news h3 a:hover,
+.site-section .box-news h3 a:focus,
+.site-section .large-news h3 a,
+.site-section .large-news h3 a:hover,
+.site-section .large-news h3 a:focus {
+	text-decoration: none !important;
+}
+
+.site-section .box-news h3 a:hover,
+.site-section .box-news h3 a:focus,
+.site-section .large-news h3 a:hover,
+.site-section .large-news h3 a:focus {
+	color: var(--color-header-bg, #e85d04) !important;
+}
+
+.site-section .box-news figure a,
+.site-section .large-news figure a {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--hp-block-radius);
+}
+
+.site-section .box-news figure img,
+.site-section .large-news figure img {
+	transition: transform 0.25s ease;
+}
+
+.site-section .box-news figure a:hover img,
+.site-section .box-news figure a:focus img,
+.site-section .large-news figure a:hover img,
+.site-section .large-news figure a:focus img {
+	transform: scale(1.03);
+}
+
+/* Sidebar news list — keep room for ::before chevron (see halchal-typography.css) */
+.site-section .news-title-list li a {
+	display: block;
+	padding: 10px 12px 10px 2rem;
+	line-height: 1.45;
+	min-height: 44px;
+	position: relative;
+}
+
+.site-section .news-title-list li a:hover,
+.site-section .news-title-list li a:focus {
+	color: var(--color-header-bg, #e85d04) !important;
+}
+
+/* Flash / featured block */
+.halchal-flash-excerpt {
+	margin: 32px auto 16px;
+	max-width: 720px;
+	font-size: var(--hp-text-lg, 17px);
+	line-height: 1.55;
+	color: var(--hp-muted);
+	text-align: center;
+	padding-bottom: 24px;
+}
+
+.module-flash-news > header h2 a:hover,
+.module-flash-news > header h2 a:focus {
+	color: var(--color-header-bg, #e85d04) !important;
+}
+
+/* Flash news thumb — full width, slightly shorter height (mild crop, no stretch) */
+.module-flash-news figure {
+	width: 100%;
+	max-width: 100%;
+	margin: 16px auto 0;
+	aspect-ratio: 16 / 9;
+	max-height: 340px;
+	overflow: hidden;
+	border-radius: var(--hp-block-radius);
+}
+
+.module-flash-news figure > a,
+.module-flash-news figure .news-video-thumb-link {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.module-flash-news figure img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center center;
+	display: block;
+	border-radius: 0;
+}
+
+@media (max-width: 600px) {
+	.module-flash-news figure {
+		max-height: 240px;
+	}
+}
+
+/* Live section — match module title style */
+.site-section .live-section-block {
+	padding-top: 16px;
+	padding-bottom: 20px;
+}
+
+.site-section .live-section-title {
+	color: var(--color-header-bg, #e85d04) !important;
+	font-size: var(--hp-text-section, 20px);
+	font-weight: bold;
+	border-bottom: none;
+	margin-bottom: 16px;
+	padding-bottom: 0;
+}
+
+.site-section .live-section-link:focus-visible {
+	outline: var(--hp-focus-ring);
+	outline-offset: 2px;
+}
+
+/* Main grid — slider + tabs spacing */
+.halchal-main-grid-top {
+	margin-left: -8px;
+	margin-right: -8px;
+}
+
+.halchal-main-grid-top > [class*="col-"] {
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+@media (max-width: 991px) {
+	.halchal-main-grid-top .halchal-main-grid-slider {
+		margin-bottom: 12px;
+	}
+}
+
+/* Full-width banner ads between sections */
+.site-section .ad-full-width,
+.site-section .halchal-home-banner {
+	margin: var(--hp-section-gap) 0;
+	text-align: center;
+}
+
+.site-section .ad-full-width img,
+.site-section .halchal-home-banner img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+	margin: 0 auto;
+	border-radius: var(--hp-block-radius);
+}
+
+/* Update / trending block when in page body */
+.trending-update-wrap--below-header {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Trending strip in header — focus */
+.halchal-trending-today-tag:focus-visible,
+.halchal-headline-ticker-list a:focus-visible {
+	outline: var(--hp-focus-ring);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	.halchal-headline-ticker-list {
+		animation: none !important;
+	}
+
+	.site-section .box-news figure img,
+	.site-section .large-news figure img {
+		transition: none;
+	}
+}
+
+/* Touch-friendly controls */
+.update-banner-prev,
+.update-banner-close {
+	min-width: 44px;
+	min-height: 44px;
+}
+
+@media (max-width: 767px) {
+	.site-section .module > header > h2,
+	.site-section .live-section-title {
+		font-size: var(--hp-text-lg, 17px);
+	}
+
+	.halchal-flash-excerpt {
+		font-size: var(--hp-text-base, 15px);
+		margin-top: 20px;
+	}
+}

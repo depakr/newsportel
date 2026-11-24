@@ -1,0 +1,349 @@
+/* Rashifal — theme + readable typography */
+.halchal-rashifal-page {
+    --rf-accent: var(--halchal-feature-accent);
+    --rf-accent-dark: var(--halchal-feature-accent-hover);
+    --rf-text: var(--halchal-feature-text);
+    --rf-muted: var(--halchal-feature-muted);
+    --rf-border: var(--halchal-feature-border);
+    --rf-radius: var(--halchal-feature-radius);
+    padding-bottom: 2.5rem;
+}
+
+.halchal-rashifal-page .module {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+}
+
+.halchal-rashifal-page .module header h1 {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+.halchal-rf-headbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem 1rem;
+    margin-bottom: 1.35rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 2px solid var(--rf-accent);
+}
+
+.halchal-rf-tabs {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.halchal-rf-tabs__btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: var(--halchal-feature-fs-sm);
+    font-weight: 700;
+    color: var(--rf-accent);
+    text-decoration: none;
+    border: 1px solid transparent;
+    min-height: 36px;
+}
+
+.halchal-rf-tabs__btn.is-active {
+    background: #fff;
+    color: var(--rf-accent);
+    border-color: var(--rf-accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.halchal-rf-tabs-mobile {
+    width: 100%;
+}
+
+.halchal-rf-tabs-mobile__select {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--rf-border);
+    border-radius: 8px;
+    font-size: var(--halchal-feature-fs-md);
+}
+
+.halchal-rf-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.halchal-rf-card {
+    background: var(--halchal-feature-surface);
+    border: 1px solid var(--rf-border);
+    border-radius: var(--rf-radius);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow: visible;
+}
+
+.halchal-rf-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1rem;
+    background: linear-gradient(180deg, var(--halchal-feature-accent-soft) 0%, var(--halchal-feature-surface) 100%);
+    border-bottom: 1px solid var(--halchal-feature-border);
+}
+
+.halchal-rf-card__icon {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--halchal-feature-accent);
+    color: var(--halchal-feature-on-accent);
+    overflow: hidden;
+}
+
+.halchal-rf-card__icon-img {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+}
+
+.halchal-rf-card__name {
+    margin: 0;
+    font-weight: 800;
+    color: var(--rf-text);
+}
+
+.halchal-rf-card__body {
+    padding: 1rem 1rem 1.15rem;
+    position: relative;
+}
+
+.halchal-rf-card__body p,
+.halchal-rf-card__text {
+    margin: 0;
+    line-height: var(--halchal-feature-line);
+    color: var(--rf-muted);
+    overflow-wrap: anywhere;
+    word-wrap: break-word;
+}
+
+.halchal-rf-card--clamped:not(.is-expanded) .halchal-rf-card__body::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2.25rem;
+    height: 2.5rem;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--halchal-feature-surface, #fff) 85%);
+    pointer-events: none;
+}
+
+.halchal-rf-card--clamped.is-expanded .halchal-rf-card__body::after {
+    display: none;
+}
+
+.halchal-rf-card__actions {
+    margin-top: 0.55rem;
+    text-align: center;
+}
+
+.halchal-rf-read-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0.4rem 0.55rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--rf-accent);
+    cursor: pointer;
+    box-shadow: none;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.halchal-rf-read-more:hover,
+.halchal-rf-read-more:focus {
+    color: var(--rf-accent-dark);
+    opacity: 0.9;
+    outline: none;
+}
+
+/* Long horizontal arrow (→) */
+.halchal-rf-read-more__arrow {
+    display: inline-flex;
+    align-items: center;
+    width: 36px;
+    height: 12px;
+}
+
+.halchal-rf-read-more__shaft {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+}
+
+.halchal-rf-read-more__head {
+    display: block;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-left: -3px;
+    border-right: 2.5px solid currentColor;
+    border-bottom: 2.5px solid currentColor;
+    transform: rotate(-45deg);
+}
+
+.halchal-rashifal-page .halchal-rf-card,
+.halchal-rashifal-page .halchal-rf-card__body {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.halchal-rf-source {
+    margin-top: 1.35rem;
+    padding: 0.95rem 1rem;
+    background: var(--halchal-feature-surface-alt);
+    border: 1px solid var(--rf-border);
+    border-radius: var(--rf-radius);
+}
+
+.halchal-rf-source__line {
+    margin: 0 0 0.55rem;
+    line-height: var(--halchal-feature-line);
+    color: var(--rf-muted);
+}
+
+.halchal-rf-source__line:last-child {
+    margin-bottom: 0;
+}
+
+.halchal-rf-source a {
+    color: var(--rf-accent-dark);
+    font-weight: 700;
+}
+
+.halchal-rf-empty {
+    border-radius: var(--rf-radius);
+    font-size: var(--halchal-feature-fs-md);
+}
+
+@media (min-width: 576px) {
+    .halchal-rf-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .halchal-rf-tabs {
+        display: flex;
+    }
+
+    .halchal-rf-tabs-mobile {
+        display: none;
+    }
+}
+
+@media (min-width: 992px) {
+    .halchal-rf-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .halchal-rf-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.halchal-rf-share {
+    margin: 0 0 1.25rem;
+    padding: 1.15rem 1.4rem;
+    border-radius: var(--rf-radius);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+
+.halchal-rf-share__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+}
+
+.halchal-rf-share__label {
+    display: block;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--rf-text);
+}
+
+.halchal-rf-share__sub {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.88rem;
+    color: var(--rf-muted);
+}
+
+.halchal-rf-share__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    justify-content: flex-end;
+}
+
+.halchal-rf-share__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.85rem;
+    padding: 0.65rem 1.2rem;
+    border: 0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    line-height: 1.2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    font-family: inherit;
+}
+
+.halchal-rf-share__btn i { font-size: 1.15rem; }
+.halchal-rf-share__btn--fb { background: #1877f2; }
+.halchal-rf-share__btn--x { background: #0f1419; }
+.halchal-rf-share__btn--wa { background: #25d366; }
+.halchal-rf-share__btn--copy { background: #475569; }
+.halchal-rf-share__btn--copy.is-copied { background: #0d9488; }
+
+.halchal-rf-share__btn:hover,
+.halchal-rf-share__btn:focus {
+    opacity: 0.95;
+    color: #fff !important;
+    text-decoration: none !important;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+    .halchal-rf-share__top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .halchal-rf-share__btns { justify-content: stretch; }
+    .halchal-rf-share__btn {
+        flex: 1 1 calc(50% - 0.35rem);
+        min-width: calc(50% - 0.35rem);
+    }
+}

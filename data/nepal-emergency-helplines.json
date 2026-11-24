@@ -1,0 +1,65 @@
+{
+  "categories": [
+    {
+      "key": "emergency",
+      "name_np": "तत्काल आपतकालीन",
+      "icon": "🚨",
+      "items": [
+        {"name_np": "नेपाल प्रहरी", "name_en": "Nepal Police", "number": "100", "dial": "100", "available": "24/7", "note_np": "सबै प्रकारका आपतकालीन घटना"},
+        {"name_np": "दमकल", "name_en": "Fire Brigade", "number": "101", "dial": "101", "available": "24/7", "note_np": "आगो, विस्फोट, उद्धार"},
+        {"name_np": "एम्बुलेन्स", "name_en": "Ambulance", "number": "102", "dial": "102", "available": "24/7", "note_np": "चिकित्सा आपतकालीन"},
+        {"name_np": "ट्राफिक प्रहरी", "name_en": "Traffic Police", "number": "103", "dial": "103", "available": "24/7", "note_np": "सडक दुर्घटना, यातायात"}
+      ]
+    },
+    {
+      "key": "police",
+      "name_np": "प्रहरी र सुरक्षा",
+      "icon": "🚔",
+      "items": [
+        {"name_np": "बालबालिका हराएमा", "name_en": "Missing Child", "number": "104", "dial": "104", "available": "24/7", "note_np": ""},
+        {"name_np": "सशस्त्र प्रहरी बल (APF)", "name_en": "Armed Police Force", "number": "1114", "dial": "1114", "available": "24/7", "note_np": ""},
+        {"name_np": "पर्यटक प्रहरी", "name_en": "Tourist Police", "number": "1144", "dial": "1144", "available": "24/7", "note_np": "काठमाडौं र पर्यटक क्षेत्र"},
+        {"name_np": "प्रहरी सूचना केन्द्र (टोल फ्री)", "name_en": "Police HQ Toll-free", "number": "16600141516", "dial": "16600141516", "available": "24/7", "note_np": "उजुरी / गुनासो"},
+        {"name_np": "CIAA (अनुसन्धान)", "name_en": "CIAA", "number": "107", "dial": "107", "available": "", "note_np": "भ्रष्टाचार उजुरी"}
+      ]
+    },
+    {
+      "key": "health",
+      "name_np": "स्वास्थ्य र मानसिक",
+      "icon": "🏥",
+      "items": [
+        {"name_np": "स्वास्थ्य मन्त्रालय हटलाइन", "name_en": "MoHP Helpline", "number": "1115", "dial": "1115", "available": "", "note_np": "स्वास्थ्य सम्बन्धी जानकारी"},
+        {"name_np": "पाटन मानसिक अस्पताल", "name_en": "Patan Mental Hospital", "number": "1166", "dial": "1166", "available": "", "note_np": "मानसिक स्वास्थ्य"},
+        {"name_np": "महिला हटलाइन", "name_en": "Women Helpline", "number": "1145", "dial": "1145", "available": "24/7", "note_np": "हिंसा / सुरक्षा"},
+        {"name_np": "बाल हटलाइन", "name_en": "Child Helpline", "number": "1098", "dial": "1098", "available": "24/7", "note_np": "बाल अधिकार"}
+      ]
+    },
+    {
+      "key": "disaster",
+      "name_np": "विपद् र मौसम",
+      "icon": "🌊",
+      "items": [
+        {"name_np": "राष्ट्रिय आपतकालीन कार्यसञ्चालन केन्द्र", "name_en": "NEOC / Disaster", "number": "11144", "dial": "11144", "available": "24/7", "note_np": "विपद् उद्धार"},
+        {"name_np": "मौसम / बाढी जानकारी", "name_en": "Weather / Flood Info", "number": "11155", "dial": "11155", "available": "", "note_np": "हाइड्रोमेट तथा बाढी"},
+        {"name_np": "गृह मन्त्रालय", "name_en": "Ministry of Home Affairs", "number": "1112", "dial": "1112", "available": "", "note_np": ""}
+      ]
+    },
+    {
+      "key": "utility",
+      "name_np": "सेवा र सरकारी",
+      "icon": "📞",
+      "items": [
+        {"name_np": "हेलो सरकार", "name_en": "Hello Sarkar", "number": "1111", "dial": "1111", "available": "", "note_np": "सरकारी सेवा गुनासो"},
+        {"name_np": "टेलिफोन सोधपुछ", "name_en": "Telephone Enquiry", "number": "197", "dial": "197", "available": "", "note_np": ""},
+        {"name_np": "NEA हटलाइन", "name_en": "NEA Electricity", "number": "1149", "dial": "1149", "available": "", "note_np": "बिजुली समस्या"},
+        {"name_np": "काठमाडौं उपत्यका नेपाली सेना", "name_en": "Kathmandu Valley Army", "number": "105", "dial": "105", "available": "", "note_np": "विशेष आपतकालीन"}
+      ]
+    }
+  ],
+  "tips_np": [
+    "आपतकालीन अवस्थामा पहिले १०० (प्रहरी), १०१ (दमकल) वा १०२ (एम्बुलेन्स) मा सम्पर्क गर्नुहोस्।",
+    "सबै नम्बर नेपाल भित्रबाट नि:शुल्क वा स्थानीय दरमा उपलब्ध हुन्छन् — SIM/नेटवर्क अनुसार फरक पर्न सक्छ।",
+    "झूटो कल गर्नु कानूनविरुद्ध हो।"
+  ],
+  "source_np": "गृह मन्त्रालय, नेपाल प्रहरी, Ncell आपतकालीन सूची"
+}

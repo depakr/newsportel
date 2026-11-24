@@ -1,0 +1,56 @@
+RewriteEngine On
+# No RewriteBase — works in /halchal/ (XAMPP) and at site root (live).
+
+# Block DB dumps and common backup archives from web download
+RewriteRule \.sql$ - [F,L,NC]
+RewriteRule (^|/)(backup|backups|dbdump|database-backup)(/|$) - [F,L,NC]
+RewriteRule (^|/)[^/]*\.(bak|backup|zip|tar|gz|rar|7z)$ - [F,L,NC]
+
+# Force HTTPS on live (skip localhost)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^localhost$ [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# News articles — must run before anything that can trigger a 404
+RewriteRule ^news-details/([0-9]+)(?:/.*)?$ page-detail.php?_Id=$1 [NC,L,QSA]
+RewriteRule ^news-details\.php$ page-detail.php [NC,L,QSA]
+
+# Serve existing static files under uploads/ directly (avoid PHP 404 handler)
+RewriteCond %{REQUEST_URI} /uploads/ [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Error pages relative to this folder (local + live)
+ErrorDocument 404 error-404.php
+ErrorDocument 400 error-400.php
+
+# Dynamic robots, sitemap, RSS (no static URLs)
+RewriteRule ^robots\.txt$ robots.php [NC,L]
+RewriteRule ^sitemap\.xml$ sitemap.php [NC,L]
+RewriteRule ^rss\.xml$ feed.php [NC,L]
+RewriteRule ^manifest\.json$ manifest.php [NC,L]
+RewriteRule ^sw\.js$ sw.php [NC,L]
+
+# Facebook share image — clean .jpg URL (og-share/3548.jpg → og-image.php)
+RewriteRule ^og-share/([0-9]+)\.jpg$ og-image.php?id=$1 [NC,L,QSA]
+
+# Clean URLs – pages, author, categories
+RewriteRule ^news-article/([0-9]+)/(.*)$ page-news.php?catId=$1 [NC,L,QSA]
+RewriteRule ^sub-news/([0-9]+)/(.*)$ page-single.php?catId=$1 [NC,L,QSA]
+RewriteRule ^pages/([0-9]+)/(.*)$ pages.php?_Id=$1 [NC,L,QSA]
+RewriteRule ^popular-news/([0-9]+)/(.*)$ page-news.php?p_Id=$1 [NC,L,QSA]
+RewriteRule ^latest-news/(.*)$ page-news.php [NC,L,QSA]
+RewriteRule ^search$ search.php [NC,L,QSA]
+RewriteRule ^following$ following.php [NC,L,QSA]
+RewriteRule ^shorts-viewer/([0-9]+)/?$ shorts-viewer.php?i=$1 [NC,L,QSA]
+RewriteRule ^shorts-viewer/?$ shorts-viewer.php?i=0 [NC,L,QSA]
+RewriteRule ^author-details/([0-9]+)/(.*)$ page-author.php?_Id=$1 [NC,L,QSA]
+
+# Advertise page removed — send to contact form
+RewriteRule ^ad-page/?$ contact-us.php?for=advertise [NC,L,R=301,QSA]
+
+# Add .php extension when the .php file exists
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [L]

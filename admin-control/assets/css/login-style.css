@@ -1,0 +1,227 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body.login-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Roboto Condensed", Helvetica, Arial, sans-serif;
+    color: #333;
+    background: linear-gradient(
+        48deg,
+        var(--login-bg-start, #2c7ab9) 0%,
+        rgba(255, 255, 255, 0.1) 100%
+    );
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body.login-page::before,
+body.login-page::after {
+    content: none;
+    display: none;
+}
+
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.login-card,
+#content.login-card,
+body.login-page #content {
+    width: 100%;
+    max-width: 400px;
+    margin: 0;
+    padding: 36px 32px 32px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+    border: none;
+    text-align: left;
+    text-shadow: none;
+    position: relative;
+}
+
+body.login-page #content::before,
+body.login-page #content::after {
+    display: none;
+}
+
+.login-logo-wrap {
+    margin: 0 0 28px;
+    padding: 0;
+    text-align: center;
+}
+
+.login-logo-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.login-logo-link:hover {
+    opacity: 0.92;
+}
+
+.login-logo-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 220px;
+    max-height: 72px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.login-heading {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+.login-subtext {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #666;
+    text-align: center;
+}
+
+.login-alert {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.login-alert-danger {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.login-alert-success {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.login-form {
+    margin: 0;
+}
+
+.login-field {
+    margin-bottom: 16px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.login-field input[type="text"],
+.login-field input[type="password"],
+.login-field input[type="email"],
+body.login-page #content form input[type="text"],
+body.login-page #content form input[type="password"],
+body.login-page #content form input[type="email"] {
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    font: 15px "Roboto Condensed", Helvetica, Arial, sans-serif;
+    color: #222;
+    background: #fafafa;
+    border: 1px solid #d4d4d4;
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.login-field input:focus,
+body.login-page #content form input:focus {
+    outline: none;
+    border-color: var(--login-focus, #e85d04);
+    box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.15);
+    background: #fff;
+}
+
+.login-submit,
+body.login-page #content form input[type="submit"] {
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 13px 16px;
+    font: 700 15px "Roboto Condensed", Helvetica, Arial, sans-serif;
+    color: #fff;
+    background: var(--login-btn, #e85d04);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.login-submit:hover,
+body.login-page #content form input[type="submit"]:hover {
+    background: var(--login-btn-hover, #c2410c);
+}
+
+.login-submit:active {
+    transform: scale(0.99);
+}
+
+.login-forgot {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-forgot a,
+body.login-page #content form div a {
+    float: none;
+    margin: 0;
+    color: var(--login-btn, #e85d04);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    background: none;
+}
+
+.login-forgot a:hover {
+    text-decoration: underline;
+}
+
+/* Captcha block from check_attempt() */
+body.login-page #content form > div:not(.login-field) {
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+body.login-page #content form > div:not(.login-field) p {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .login-card,
+    body.login-page #content {
+        padding: 28px 20px 24px;
+    }
+
+    .login-logo-img {
+        max-width: 180px;
+        max-height: 60px;
+    }
+}

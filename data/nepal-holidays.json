@@ -1,0 +1,21 @@
+[
+  {"bs": "2083-01-01", "title_np": "नेपाली नयाँ वर्ष", "type": "public"},
+  {"bs": "2083-01-11", "title_np": "लोकतन्त्र दिवस", "type": "public"},
+  {"bs": "2083-03-01", "title_np": "गाईजात्रा (काठमाडौं)", "type": "festival"},
+  {"bs": "2083-03-15", "title_np": "कृष्ण जन्माष्टमी", "type": "festival"},
+  {"bs": "2083-04-01", "title_np": "इन्द्रजात्रा", "type": "festival"},
+  {"bs": "2083-04-15", "title_np": "संविधान दिवस", "type": "public"},
+  {"bs": "2083-05-03", "title_np": "दशैं (घटस्थापना)", "type": "festival"},
+  {"bs": "2083-05-07", "title_np": "फूलपाती", "type": "festival"},
+  {"bs": "2083-05-08", "title_np": "महाअष्टमी", "type": "festival"},
+  {"bs": "2083-05-09", "title_np": "महानवमी", "type": "festival"},
+  {"bs": "2083-05-10", "title_np": "विजया दशमी", "type": "festival"},
+  {"bs": "2083-05-24", "title_np": "तिहार (लक्ष्मी पूजा)", "type": "festival"},
+  {"bs": "2083-05-26", "title_np": "गोवर्धन पूजा / म्हः पूजा", "type": "festival"},
+  {"bs": "2083-05-27", "title_np": "भाइ टीका", "type": "festival"},
+  {"bs": "2083-06-15", "title_np": "चहाङ दिन", "type": "public"},
+  {"bs": "2083-09-01", "title_np": "होली", "type": "festival"},
+  {"bs": "2083-10-01", "title_np": "शिवरात्रि", "type": "festival"},
+  {"bs": "2083-11-01", "title_np": "घोडेजात्रा (काठमाडौं)", "type": "festival"},
+  {"bs": "2083-12-15", "title_np": "बुद्ध जयन्ती", "type": "festival"}
+]
