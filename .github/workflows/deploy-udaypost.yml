@@ -1,0 +1,42 @@
+name: Deploy to udaypost.com (FTP)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  ftp-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.UDAYPOST_FTP_SERVER }}
+          username: ${{ secrets.UDAYPOST_FTP_USER }}
+          password: ${{ secrets.UDAYPOST_FTP_PASSWORD }}
+          server-dir: ./
+          protocol: ftp
+          timeout: 60000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/deploy/**
+            **/.github/**
+            **/marketing/**
+            **/freshdb/**
+            **/exports/**
+            **/node_modules/**
+            **/system/config.php
+            **/system/config.live.php
+            **/system/license.lock
+            **/system/license.log
+            **/uploads/**
+            **/cache/*.json
+            **/*.sql
+            **/*.zip
+            **/*.log
+            **/udaypost_*.sql

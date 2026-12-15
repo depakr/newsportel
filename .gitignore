@@ -3,6 +3,8 @@ system/config.php
 
 # FTP deploy credentials (local only)
 deploy/ftp.config.local.php
+deploy/ftp.*.local.php
+deploy/ftp.udaypost.local.php
 
 # License lock is host-specific
 system/license.lock
