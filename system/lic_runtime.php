@@ -90,6 +90,7 @@ if (!function_exists('_hl_rt_exempt')) {
             'domain-verify.php' => 1,
             'license-approve.php' => 1,
             'hl-activate.php' => 1,
+            'hl-live-activate.php' => 1,
             'hl-revoke.php' => 1,
             'logout.php' => 1,
             'maintenance.php' => 1,

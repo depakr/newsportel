@@ -1,6 +1,9 @@
 # Live / local secrets (copy from config.sample.php or config.xampp.php)
 system/config.php
 
+# FTP deploy credentials (local only)
+deploy/ftp.config.local.php
+
 # License lock is host-specific
 system/license.lock
 system/license.log
@@ -39,3 +42,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Live DB credentials backup (never commit)
+system/config.live.php
+

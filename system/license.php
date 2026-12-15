@@ -671,6 +671,7 @@ if (!function_exists('halchal_license_is_exempt_script')) {
             'domain-verify.php',
             'license-approve.php',
             'hl-activate.php',
+            'hl-live-activate.php',
             'hl-revoke.php',
             'logout.php',
             'maintenance.php',

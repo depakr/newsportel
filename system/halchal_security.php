@@ -33,6 +33,88 @@ class Halchal_Security
         return isset($_SESSION['authid']) && (int) $_SESSION['authid'] > 0;
     }
 
+    /** Public demo account — can browse admin, cannot save/update/delete. */
+    public static function isDemoUser(): bool
+    {
+        return !empty($_SESSION['is_demo_user']);
+    }
+
+    public static function markDemoSession($userRow): void
+    {
+        $isDemo = false;
+        if (is_array($userRow)) {
+            if (!empty($userRow['is_demo']) && (int) $userRow['is_demo'] === 1) {
+                $isDemo = true;
+            } elseif (isset($userRow['u01username']) && strtolower(trim((string) $userRow['u01username'])) === 'demo') {
+                $isDemo = true;
+            }
+        }
+        $_SESSION['is_demo_user'] = $isDemo ? 1 : 0;
+    }
+
+    /**
+     * Block writes for demo users (POST, actpages, delete/status toggles, admin ajax mutations).
+     */
+    public static function enforceDemoReadOnly($obj = null): void
+    {
+        if (!self::isDemoUser()) {
+            return;
+        }
+        if (PHP_SAPI === 'cli' || PHP_SAPI === 'phpdbg') {
+            return;
+        }
+
+        $script = isset($_SERVER['SCRIPT_FILENAME'])
+            ? str_replace('\\', '/', (string) $_SERVER['SCRIPT_FILENAME'])
+            : '';
+        $scriptBase = isset($_SERVER['SCRIPT_NAME']) ? basename((string) $_SERVER['SCRIPT_NAME']) : '';
+        $method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper((string) $_SERVER['REQUEST_METHOD']) : 'GET';
+        $isAdminAjax = (strpos($script, '/admin-control/ajax/') !== false);
+        $isActPage = (strpos($script, '/admin-control/actpages/') !== false)
+            || (isset($_GET['fol']) && $_GET['fol'] === 'actpages');
+        $isFileManager = (strpos($script, '/filemanager/') !== false);
+        $mutatingGet = isset($_GET['delete']) || isset($_GET['trash']) || isset($_GET['restore'])
+            || (isset($_GET['action']) && in_array(strtolower((string) $_GET['action']), array('delete', 'trash', 'restore', 'publish', 'unpublish'), true));
+
+        $block = false;
+        if ($isActPage || $isFileManager) {
+            $block = true;
+        } elseif ($isAdminAjax && $method !== 'GET' && $method !== 'HEAD') {
+            $block = true;
+        } elseif ($method === 'POST' && strpos($script, '/admin-control/') !== false && $scriptBase !== 'login.php') {
+            $block = true;
+        } elseif ($mutatingGet && strpos($script, '/admin-control/') !== false) {
+            $block = true;
+        }
+
+        if (!$block) {
+            return;
+        }
+
+        $msg = 'Demo account is view-only. Saving, updating, and deleting are disabled.';
+        if ($isAdminAjax || (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower((string) $_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest')) {
+            if (!headers_sent()) {
+                http_response_code(403);
+                header('Content-Type: application/json; charset=UTF-8');
+            }
+            echo json_encode(array('status' => 0, 'ok' => false, 'error' => $msg));
+            exit;
+        }
+
+        if (is_object($obj) && class_exists('Page_finder')) {
+            Page_finder::set_message($msg, 'warning');
+            if (method_exists($obj, 'redirect')) {
+                $obj->redirect('?page=dashboard');
+            }
+        }
+        if (!headers_sent()) {
+            http_response_code(403);
+            header('Content-Type: text/plain; charset=UTF-8');
+        }
+        echo $msg;
+        exit;
+    }
+
     public static function clientIp(): string
     {
         if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {

@@ -147,6 +147,26 @@ class User extends Database {
                 if (password_verify($upass, $userRow['u01password'])) {
 
                     $_SESSION['authid'] = $userRow['uin'];
+                    if (class_exists('Halchal_Security')) {
+                        Halchal_Security::markDemoSession($userRow);
+                    } else {
+                        $_SESSION['is_demo_user'] = (
+                            (!empty($userRow['is_demo']) && (int) $userRow['is_demo'] === 1)
+                            || (isset($userRow['u01username']) && strtolower(trim((string) $userRow['u01username'])) === 'demo')
+                        ) ? 1 : 0;
+                    }
+                    // Track public Demo Viewer logins (when + which location)
+                    if (!empty($_SESSION['is_demo_user'])
+                        && isset($GLOBALS['obj'])
+                        && is_object($GLOBALS['obj'])
+                        && method_exists($GLOBALS['obj'], 'recordDemoLogin')
+                    ) {
+                        try {
+                            $GLOBALS['obj']->recordDemoLogin($userRow);
+                        } catch (Exception $e) {
+                            // never block login
+                        }
+                    }
                     $this->redirect("index.php");
                     //return true;
                 } else {

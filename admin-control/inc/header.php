@@ -43,6 +43,8 @@ $admin_page_meta = array(
     'feedback-settings' => array('Feedback settings', 'Configure feedback options.'),
     'security-settings' => array('Website security', 'Maintenance, errors, and protection.'),
     'domain-license' => array('Domain license', 'License status and verification log.'),
+    'demo-logins' => array('Demo Viewer logins', 'When and from which location the public demo logged in.'),
+    'live-score-settings' => array('Live Score', 'Advanced cricket scoreboard — T20, ODI, Test, Nepal focus.'),
     'facebook-settings' => array('Facebook Auto Post', 'Connect pages and auto-publish.'),
     'pwa-settings' => array('PWA Settings', 'Installable app and offline options.'),
     'mobile-nav-settings' => array('Small device nav', 'Mobile bottom navigation.'),
@@ -90,10 +92,18 @@ $admin_date_line = $obj->convertNepaliUnicode($ex['year']) . ' ' . $ex['nmonth']
                                 <span class="caret"></span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="user-control">
+                                <?php if (empty($isDemoUser)): ?>
                                 <li><a href="?page=changepassword"><i class="fa fa-lock"></i> Change password</a></li>
                                 <li role="separator" class="divider"></li>
+                                <?php endif; ?>
                                 <li><a href="?page=logout"><i class="fa fa-sign-out"></i> Logout</a></li>
                             </ul>
                         </div>
                     </div>
                 </header>
+                <?php if (!empty($isDemoUser)): ?>
+                <div class="halchal-demo-banner" role="status">
+                    <strong>Demo mode (view only)</strong>
+                    — You can explore all admin pages. Saving, editing, deleting, and uploads are disabled.
+                </div>
+                <?php endif; ?>

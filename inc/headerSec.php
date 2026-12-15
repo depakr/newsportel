@@ -477,7 +477,7 @@ if (!isset($thePage)) {
 		</style>
 		<link href="<?php echo CSS_URL; ?>halchal-shorts.css?v=6" rel="stylesheet">
 		<?php if (isset($obj) && ($obj->getSiteSetting('live_score_show', '0') === '1' || $obj->isWorldCupFrontendEnabled())): ?>
-		<link href="<?php echo CSS_URL; ?>halchal-live-score.css?v=4" rel="stylesheet">
+		<link href="<?php echo CSS_URL; ?>halchal-live-score.css?v=5" rel="stylesheet">
 		<?php endif; ?>
 		<?php if (isset($obj) && $obj->isWorldCupFrontendEnabled()): ?>
 		<link href="<?php echo CSS_URL; ?>halchal-world-cup.css?v=11" rel="stylesheet">

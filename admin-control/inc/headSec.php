@@ -13,6 +13,16 @@ if ($previlage === 'All' || (is_string($previlage) && strtoupper(trim($previlage
     $arr_prev = is_string($previlage) ? array_map('intval', array_filter(explode(',', $previlage))) : array();
 }
 
+// Keep demo flag in sync if session was created before this feature
+if (!isset($_SESSION['is_demo_user']) && class_exists('Halchal_Security')) {
+    $demoRow = $obj->getDataByField('u01user', 'uin', (int) $auth);
+    Halchal_Security::markDemoSession(is_array($demoRow) ? $demoRow : array());
+}
+$isDemoUser = class_exists('Halchal_Security') ? Halchal_Security::isDemoUser() : !empty($_SESSION['is_demo_user']);
+if (class_exists('Halchal_Security')) {
+    Halchal_Security::enforceDemoReadOnly($obj);
+}
+
 // Domain not licensed yet → only domain-verify (and logout) allowed
 if (function_exists('halchal_license_is_verified') && !halchal_license_is_verified()) {
     $licScript = isset($_SERVER['SCRIPT_NAME']) ? basename((string) $_SERVER['SCRIPT_NAME']) : '';

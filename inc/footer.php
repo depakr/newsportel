@@ -542,29 +542,32 @@ OneSignalDeferred.push(async function(OneSignal) {
 		function tick() {
 			if (!wrap._lastUpdateAt) return;
 			var sec = Math.floor((Date.now() - wrap._lastUpdateAt) / 1000);
-			if (sec < 5) el.textContent = 'Last updated: just now';
-			else if (sec < 60) el.textContent = 'Last updated: ' + sec + ' sec ago';
-			else el.textContent = 'Last updated: ' + Math.floor(sec / 60) + ' min ago';
+			if (sec < 5) el.textContent = 'भर्खर अपडेट';
+			else if (sec < 60) el.textContent = sec + ' सेकेन्ड अघि अपडेट';
+			else el.textContent = Math.floor(sec / 60) + ' मिनेट अघि अपडेट';
 			el.style.display = '';
 		}
 		tick();
 		if (wrap._updatedTimer) clearInterval(wrap._updatedTimer);
 		wrap._updatedTimer = setInterval(tick, 10000);
 	}
-	function setTeamBlock(teamEl, team, showOvers) {
+	function setTeamBlock(teamEl, team, showOvers, showBat) {
 		if (!teamEl) return;
 		var flag = teamEl.querySelector('.udaypost-live-score-flag');
 		var name = teamEl.querySelector('.udaypost-live-score-team-name');
 		var runs = teamEl.querySelector('.udaypost-live-score-runs');
 		var overs = teamEl.querySelector('.udaypost-live-score-overs');
 		var scoreline = teamEl.querySelector('.udaypost-live-score-scoreline');
-		var label = (team && team.short) ? team.short : ((team && team.name) ? team.name : '');
+		var labelNp = (team && team.name_np) ? team.name_np : '';
+		var label = labelNp || ((team && team.name) ? team.name : ((team && team.short) ? team.short : ''));
 		if (flag) {
 			flag.src = (team && team.img) ? team.img : '';
 			flag.alt = label ? (label + ' flag') : '';
 			flag.style.display = (team && team.img) ? '' : 'none';
 		}
-		if (name) name.textContent = (team && team.name) ? team.name : '';
+		if (name) name.textContent = label;
+		if (showBat !== 0 && team && Number(team.batting) === 1) teamEl.classList.add('is-batting');
+		else teamEl.classList.remove('is-batting');
 		var score = (team && team.score) ? String(team.score).trim() : '';
 		var ov = (team && team.overs) ? String(team.overs).trim() : '';
 		if (runs) {
@@ -572,10 +575,38 @@ OneSignalDeferred.push(async function(OneSignal) {
 			else { runs.textContent = ''; runs.style.display = 'none'; }
 		}
 		if (overs) {
-			if (showOvers !== 0 && ov) { overs.textContent = '(' + ov + ')'; overs.style.display = ''; }
-			else { overs.textContent = ''; overs.style.display = 'none'; }
+			if (showOvers !== 0 && ov) {
+				var ovTxt = /over/i.test(ov) ? ov : (ov + ' overs');
+				overs.textContent = '(' + ovTxt + ')';
+				overs.style.display = '';
+			} else { overs.textContent = ''; overs.style.display = 'none'; }
 		}
 		if (scoreline) scoreline.style.display = (score || (showOvers !== 0 && ov)) ? '' : 'none';
+	}
+	function renderBalls(wrap, m, d) {
+		var wrapEl = wrap.querySelector('.udaypost-live-score-balls-wrap');
+		var oversEl = wrap.querySelector('.udaypost-live-score-balls-overs');
+		var ballsEl = wrap.querySelector('.udaypost-live-score-balls');
+		if (!wrapEl) return;
+		if (d.show_overs_balls === 0) { wrapEl.style.display = 'none'; return; }
+		var ov = m.currentOvers || '';
+		var balls = Array.isArray(m.recentBalls) ? m.recentBalls : [];
+		if (!ov && !balls.length) { wrapEl.style.display = 'none'; return; }
+		wrapEl.style.display = '';
+		if (oversEl) oversEl.textContent = ov || '—';
+		if (ballsEl) {
+			ballsEl.innerHTML = '';
+			balls.forEach(function(b) {
+				var v = String(b == null ? '' : b);
+				var span = document.createElement('span');
+				span.className = 'udaypost-live-score-ball';
+				if (/^w$/i.test(v)) span.className += ' udaypost-live-score-ball--wicket';
+				else if (v === '4') span.className += ' udaypost-live-score-ball--four';
+				else if (v === '6') span.className += ' udaypost-live-score-ball--six';
+				span.textContent = v;
+				ballsEl.appendChild(span);
+			});
+		}
 	}
 	function render(wrap, data) {
 		var card = wrap.querySelector('.udaypost-live-score-card');
@@ -586,39 +617,75 @@ OneSignalDeferred.push(async function(OneSignal) {
 		if (!data.success) {
 			if (card) card.style.display = 'none';
 			if (noMatchEl) noMatchEl.style.display = 'none';
-			if (errEl) { errEl.style.display = 'block'; errEl.textContent = data.error || 'Could not load score'; }
+			if (errEl) { errEl.style.display = 'block'; errEl.textContent = data.error || 'स्कोर लोड गर्न सकिएन'; }
 			return;
 		}
 		if (errEl) errEl.style.display = 'none';
 		if (!data.match) {
 			if (card) card.style.display = 'none';
-			if (noMatchEl) noMatchEl.style.display = 'none';
-			wrap.style.display = 'none';
+			if (noMatchEl) {
+				noMatchEl.style.display = 'block';
+				noMatchEl.textContent = data.message || 'अहिले कुनै लाइभ खेल छैन।';
+			}
+			wrap.style.display = '';
 			return;
 		}
 		wrap.style.display = '';
 		if (noMatchEl) noMatchEl.style.display = 'none';
-		if (card) card.style.display = 'block';
+		if (card) card.style.display = 'flex';
 		setUpdatedTime(wrap);
 		var m = data.match, d = data.display || {}, t1 = m.team1 || {}, t2 = m.team2 || {};
 		var titleEl = wrap.querySelector('.udaypost-live-score-title');
-		if (titleEl) { titleEl.textContent = m.name || ''; titleEl.style.display = d.show_title === 0 ? 'none' : ''; }
+		if (titleEl) titleEl.textContent = m.name || '';
+		var seriesEl = wrap.querySelector('.udaypost-live-score-series');
+		if (seriesEl) seriesEl.textContent = m.series || m.matchTypeLabelNp || m.name || '';
+		var logoEl = wrap.querySelector('.udaypost-live-score-series-logo');
+		if (logoEl) {
+			if (m.seriesLogo) { logoEl.src = m.seriesLogo; logoEl.style.display = ''; logoEl.alt = m.series || 'Series'; }
+			else { logoEl.removeAttribute('src'); logoEl.style.display = 'none'; }
+		}
+		var fmtEl = wrap.querySelector('.udaypost-live-score-format-badge');
+		if (fmtEl) {
+			fmtEl.textContent = m.matchTypeLabelNp || m.matchTypeLabel || '';
+			fmtEl.setAttribute('data-type', m.matchType || 'other');
+			fmtEl.style.display = (m.matchTypeLabelNp || m.matchTypeLabel) ? '' : 'none';
+		}
 		var dateEl = wrap.querySelector('.udaypost-live-score-date');
-		if (dateEl) { dateEl.querySelector('.val').textContent = formatDate(m.dateTimeGMT); dateEl.style.display = d.show_date === 0 ? 'none' : ''; }
+		if (dateEl) {
+			dateEl.querySelector('.val').textContent = m.dateTimeNp || formatDate(m.dateTimeGMT);
+			dateEl.style.display = d.show_date === 0 ? 'none' : '';
+		}
 		var venueEl = wrap.querySelector('.udaypost-live-score-venue');
-		if (venueEl) { venueEl.querySelector('.val').textContent = m.venue || ''; venueEl.style.display = d.show_venue === 0 ? 'none' : ''; }
+		if (venueEl) {
+			venueEl.querySelector('.val').textContent = m.venue || '';
+			venueEl.style.display = d.show_venue === 0 ? 'none' : '';
+		}
 		if (d.show_live_badge !== 0) {
 			var b = wrap.querySelector('.udaypost-live-score-badge');
 			if (b) {
-				b.style.display = (m.matchStarted || m.matchFinished) ? '' : 'none';
-				if (m.matchFinished) { b.textContent = b.getAttribute('data-badge-finished') || 'Finished'; b.classList.remove('udaypost-live-score-badge--live'); b.classList.add('udaypost-live-score-badge--finished'); }
-				else { b.textContent = b.getAttribute('data-badge-live') || 'LIVE'; b.classList.add('udaypost-live-score-badge--live'); b.classList.remove('udaypost-live-score-badge--finished'); }
+				b.classList.remove('udaypost-live-score-badge--live', 'udaypost-live-score-badge--finished', 'udaypost-live-score-badge--upcoming');
+				if (m.matchFinished) {
+					b.textContent = b.getAttribute('data-badge-finished') || 'समाप्त';
+					b.classList.add('udaypost-live-score-badge--finished');
+					b.style.display = '';
+				} else if (m.matchStarted) {
+					b.textContent = b.getAttribute('data-badge-live') || 'LIVE';
+					b.classList.add('udaypost-live-score-badge--live');
+					b.style.display = '';
+				} else {
+					b.textContent = b.getAttribute('data-badge-upcoming') || 'आगामी';
+					b.classList.add('udaypost-live-score-badge--upcoming');
+					b.style.display = '';
+				}
 			}
 		}
-		if (d.show_team1 !== 0) { var team1 = wrap.querySelector('.udaypost-live-score-team1'); if (team1) { setTeamBlock(team1, t1, d.show_overs_balls); team1.style.display = ''; } }
-		if (d.show_team2 !== 0) { var team2 = wrap.querySelector('.udaypost-live-score-team2'); if (team2) { setTeamBlock(team2, t2, d.show_overs_balls); team2.style.display = ''; } }
+		var showOvers = (d.show_overs_balls === undefined || d.show_overs_balls === null) ? 1 : d.show_overs_balls;
+		var showBat = (d.show_bat_bowl === undefined || d.show_bat_bowl === null) ? 1 : d.show_bat_bowl;
+		if (d.show_team1 !== 0) { var team1 = wrap.querySelector('.udaypost-live-score-team1'); if (team1) { setTeamBlock(team1, t1, showOvers, showBat); team1.style.display = ''; } }
+		if (d.show_team2 !== 0) { var team2 = wrap.querySelector('.udaypost-live-score-team2'); if (team2) { setTeamBlock(team2, t2, showOvers, showBat); team2.style.display = ''; } }
 		if (d.show_vs !== 0) { var vs = wrap.querySelector('.udaypost-live-score-vs'); if (vs) vs.style.display = ''; }
 		if (d.show_refresh_btn !== 0) { var btn = wrap.querySelector('.udaypost-live-score-refresh'); if (btn) btn.style.display = ''; }
+		renderBalls(wrap, m, d);
 		var summaryEl = wrap.querySelector('.udaypost-live-score-summary');
 		if (summaryEl && d.show_target !== 0) {
 			var statusText = m.status || '';
@@ -636,7 +703,7 @@ OneSignalDeferred.push(async function(OneSignal) {
 		if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
 		var xhr = new XMLHttpRequest();
 		xhr.open('GET', url);
-		xhr.timeout = 8000;
+		xhr.timeout = 10000;
 		xhr.onload = function() {
 			if (loading) loading.style.display = 'none';
 			if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
@@ -646,18 +713,18 @@ OneSignalDeferred.push(async function(OneSignal) {
 				render(wrap, data);
 				if (autoRefresh > 0 && typeof startTimer === 'function') startTimer(autoRefresh);
 			} catch (e) {
-				if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'Could not load score'; }
+				if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'स्कोर लोड गर्न सकिएन'; }
 			}
 		};
 		xhr.onerror = function() {
 			if (loading) loading.style.display = 'none';
 			if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
-			if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'Network error'; }
+			if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'नेटवर्क त्रुटि'; }
 		};
 		xhr.ontimeout = function() {
 			if (loading) loading.style.display = 'none';
 			if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
-			if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'Request timeout'; }
+			if (errEl) { errEl.style.display = 'block'; errEl.textContent = 'समय सकियो'; }
 		};
 		xhr.send();
 	}

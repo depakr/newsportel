@@ -1,0 +1,55 @@
+LinkedIn profile update — Deepak Raut
+https://www.linkedin.com/in/depakraut/
+Paste these into Edit intro / About / Experience.
+
+═══════════════════════════════════════
+HEADLINE
+═══════════════════════════════════════
+Full-Stack Web Developer & Product Designer | PHP · Laravel · Flutter | News Portals, E-commerce & Marketplaces
+
+═══════════════════════════════════════
+ABOUT
+═══════════════════════════════════════
+I design and build digital products for businesses in Nepal and beyond — from news portals and marketplaces to e-commerce and corporate platforms.
+
+With 11+ years across UI/UX and full-stack development, I deliver end-to-end solutions: product design, PHP/Laravel backends, admin CMS, APIs, and Flutter mobile apps. I focus on clean UX, reliable delivery, and systems that clients can run on their own hosting.
+
+Selected work:
+• newsportel — complete news portal CMS (admin, SEO, PWA, ads, e-paper, analytics)
+• Gaunle — marketplace platform (Laravel + Flutter) — gaunleofficial.com
+• Yakthung Limbu Heritage Archives (YLHA) — cultural digital archive
+• R&R Build Experts — corporate site + construction progress portal
+• E-commerce builds — Pranish Store, NewmanduNepal, and brand stores
+• Earlier products — tender portals, e-wallets, travel & hospitality sites
+
+Open to custom website/CMS builds, product partnerships, and installation of ready systems such as newsportel.
+
+Based in Kathmandu · Available for remote delivery
+Demo: https://cscenter.com.np
+
+═══════════════════════════════════════
+DEX NINE — experience bullets
+═══════════════════════════════════════
+• Lead design and development of web products for clients across media, retail, construction, and culture
+• Build CMS and commerce systems in PHP/Laravel with role-based admin, SEO, and mobile-ready UX
+• Ship Flutter apps and APIs integrated with live backends (marketplace / operations portals)
+• Own delivery from briefing → UI → development → deploy and handoff
+
+═══════════════════════════════════════
+FEATURED / PROJECTS TO HIGHLIGHT
+═══════════════════════════════════════
+1. newsportel — News Portal CMS
+2. Gaunle Official — Marketplace (Laravel + Flutter)
+3. YLHA — Yakthung Limbu Heritage Archives
+4. R&R Build Experts — Construction portal
+
+═══════════════════════════════════════
+SKILLS TO PIN
+═══════════════════════════════════════
+PHP · Laravel · MySQL · Flutter · JavaScript · UI/UX Design · WordPress · E-commerce · REST APIs · Figma
+
+═══════════════════════════════════════
+GITHUB (optional — run in terminal first)
+═══════════════════════════════════════
+gh auth refresh -h github.com -s user
+Then ask Cursor to update GitHub profile.

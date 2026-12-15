@@ -28,6 +28,9 @@ if ($obj->getREQUEST('login_btn')) {
     }
 }
 $useRecaptchaLogin = Halchal_Security::isRecaptchaEnabledFor($obj, 'admin_login');
+if (isset($obj) && method_exists($obj, 'ensurePublicDemoUser')) {
+    $obj->ensurePublicDemoUser();
+}
 
 $site_logo = $obj->getSiteSetting('site_logo', 'logo.png');
 $site_title = $obj->getSiteSetting('site_title', '');
@@ -94,6 +97,11 @@ $page_title = 'Login' . ($site_title ? ' – ' . $site_title : '');
                     <p class="login-forgot">
                         <a href="forgot-password.php">Forgot password?</a>
                     </p>
+                    <div class="login-demo-box">
+                        <strong>Public demo (view only)</strong>
+                        <p>Username: <code>demo</code><br>Password: <code>Demo@ViewOnly</code></p>
+                        <p class="login-demo-note">Explore the full admin panel. Changes are disabled.</p>
+                    </div>
                 </form>
             </section>
         </div>

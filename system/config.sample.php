@@ -46,6 +46,7 @@ define('SHORTS', 's01shorts');
 define('SITE_VISITORS', 'site_visitors');
 define('NEWS_VIEW_SESSIONS', 'news_view_sessions');
 define('PWA_INSTALLS', 'pwa_installs');
+define('DEMO_LOGIN_LOG', 'demo_login_log');
 define('CSS_VER', '5.0.3');
 
 define('FEATURED_NEWS_LIMIT', 3);

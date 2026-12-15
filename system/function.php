@@ -107,6 +107,240 @@ class Functions extends DataBase {
         return $result;
     }
 
+    /**
+     * Ensure public demo admin user exists (view all, write blocked in code).
+     * Username: demo  /  Password: Demo@ViewOnly
+     */
+    public function ensurePublicDemoUser() {
+        static $done = false;
+        if ($done) {
+            return true;
+        }
+        $done = true;
+        try {
+            $cols = $this->db->query('SHOW COLUMNS FROM u01user LIKE \'is_demo\'');
+            if ($cols && !$cols->fetch()) {
+                $this->db->exec('ALTER TABLE u01user ADD COLUMN is_demo TINYINT(1) NOT NULL DEFAULT 0 AFTER status');
+            }
+        } catch (Exception $e) {
+            // continue without column — username "demo" still works
+        }
+
+        $username = 'demo';
+        $passwordPlain = 'Demo@ViewOnly';
+        try {
+            $stmt = $this->db->prepare('SELECT uin FROM u01user WHERE u01username = ? LIMIT 1');
+            $stmt->execute(array($username));
+            $existing = $stmt->fetch(PDO::FETCH_ASSOC);
+            $hash = password_hash($passwordPlain, PASSWORD_DEFAULT, array('cost' => 12));
+            if ($existing) {
+                $uid = (int) $existing['uin'];
+                try {
+                    $upd = $this->db->prepare('UPDATE u01user SET u01password = ?, auth = ?, status = 1, is_demo = 1, u01fullname = ?, u01email = ?, our_team = 0 WHERE uin = ?');
+                    $upd->execute(array($hash, 'All', 'Demo Viewer', 'demo@newsportel.local', $uid));
+                } catch (Exception $e) {
+                    $upd = $this->db->prepare('UPDATE u01user SET u01password = ?, auth = ?, status = 1, u01fullname = ?, u01email = ?, our_team = 0 WHERE uin = ?');
+                    $upd->execute(array($hash, 'All', 'Demo Viewer', 'demo@newsportel.local', $uid));
+                }
+                return true;
+            }
+            try {
+                $ins = $this->db->prepare('INSERT INTO u01user (auth, u01fullname, u01username, u01password, u01email, u01contact, role, u01image, u01address, our_team, status, is_demo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $ins->execute(array('All', 'Demo Viewer', $username, $hash, 'demo@newsportel.local', '', 0, '', '', 0, 1, 1));
+            } catch (Exception $e) {
+                $ins = $this->db->prepare('INSERT INTO u01user (auth, u01fullname, u01username, u01password, u01email, u01contact, role, u01image, u01address, our_team, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $ins->execute(array('All', 'Demo Viewer', $username, $hash, 'demo@newsportel.local', '', 0, '', '', 0, 1));
+            }
+            return true;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    /** Create demo login tracker table (who opened public demo, from where). */
+    public function ensureDemoLoginLogTable() {
+        $table = defined('DEMO_LOGIN_LOG') ? DEMO_LOGIN_LOG : 'demo_login_log';
+        try {
+            $this->db->exec('CREATE TABLE IF NOT EXISTS ' . $table . " (
+                id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                user_id INT UNSIGNED NOT NULL DEFAULT 0,
+                username VARCHAR(100) NOT NULL DEFAULT 'demo',
+                ip_address VARCHAR(45) NOT NULL DEFAULT '',
+                country VARCHAR(100) DEFAULT NULL,
+                country_code CHAR(2) DEFAULT NULL,
+                region VARCHAR(100) DEFAULT NULL,
+                city VARCHAR(100) DEFAULT NULL,
+                user_agent VARCHAR(255) DEFAULT NULL,
+                logged_at DATETIME NOT NULL,
+                KEY idx_logged_at (logged_at),
+                KEY idx_ip (ip_address),
+                KEY idx_country (country_code)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        } catch (Exception $e) {
+            // ignore
+        }
+    }
+
+    /** Resolve approximate location for an IP (Cloudflare header, then HTTPS lookup). */
+    public function lookupIpLocation($ip) {
+        $out = array(
+            'country' => '',
+            'country_code' => '',
+            'region' => '',
+            'city' => '',
+        );
+        $ip = trim((string) $ip);
+        if ($ip === '' || !filter_var($ip, FILTER_VALIDATE_IP)) {
+            return $out;
+        }
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            $out['country'] = 'Local / private network';
+            $out['country_code'] = '';
+            return $out;
+        }
+        if (!empty($_SERVER['HTTP_CF_IPCOUNTRY'])) {
+            $cc = strtoupper(trim((string) $_SERVER['HTTP_CF_IPCOUNTRY']));
+            if (preg_match('/^[A-Z]{2}$/', $cc) && $cc !== 'XX' && $cc !== 'T1') {
+                $out['country_code'] = $cc;
+            }
+        }
+        // Reuse recent geo for same IP (avoid rate limits)
+        $table = defined('DEMO_LOGIN_LOG') ? DEMO_LOGIN_LOG : 'demo_login_log';
+        try {
+            $this->ensureDemoLoginLogTable();
+            $stmt = $this->db->prepare(
+                'SELECT country, country_code, region, city FROM ' . $table . '
+                 WHERE ip_address = ? AND country_code IS NOT NULL AND country_code <> \'\'
+                 AND logged_at > DATE_SUB(NOW(), INTERVAL 7 DAY)
+                 ORDER BY id DESC LIMIT 1'
+            );
+            $stmt->execute(array($ip));
+            $cached = $stmt->fetch(PDO::FETCH_ASSOC);
+            if ($cached && !empty($cached['country_code'])) {
+                return array(
+                    'country' => (string) $cached['country'],
+                    'country_code' => strtoupper((string) $cached['country_code']),
+                    'region' => (string) $cached['region'],
+                    'city' => (string) $cached['city'],
+                );
+            }
+        } catch (Exception $e) {
+            // continue to live lookup
+        }
+
+        $url = 'https://ipwho.is/' . rawurlencode($ip) . '?fields=success,country,country_code,region,city';
+        $json = '';
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, array(
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT => 2,
+                CURLOPT_TIMEOUT => 3,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_USERAGENT => 'newsportel-demo-tracker/1.0',
+            ));
+            $json = (string) curl_exec($ch);
+            curl_close($ch);
+        } else {
+            $ctx = stream_context_create(array(
+                'http' => array('timeout' => 3, 'header' => "User-Agent: newsportel-demo-tracker/1.0\r\n"),
+                'ssl' => array('verify_peer' => true, 'verify_peer_name' => true),
+            ));
+            $json = (string) @file_get_contents($url, false, $ctx);
+        }
+        if ($json !== '') {
+            $data = json_decode($json, true);
+            if (is_array($data) && !empty($data['success'])) {
+                $out['country'] = isset($data['country']) ? (string) $data['country'] : '';
+                $out['country_code'] = isset($data['country_code']) ? strtoupper((string) $data['country_code']) : '';
+                $out['region'] = isset($data['region']) ? (string) $data['region'] : '';
+                $out['city'] = isset($data['city']) ? (string) $data['city'] : '';
+            }
+        }
+        if ($out['country'] === '' && $out['country_code'] !== '') {
+            $out['country'] = $out['country_code'];
+        }
+        return $out;
+    }
+
+    /** Record a public Demo Viewer login with IP + location. */
+    public function recordDemoLogin($userRow) {
+        if (!is_array($userRow)) {
+            return false;
+        }
+        $isDemo = (!empty($userRow['is_demo']) && (int) $userRow['is_demo'] === 1)
+            || (isset($userRow['u01username']) && strtolower(trim((string) $userRow['u01username'])) === 'demo');
+        if (!$isDemo) {
+            return false;
+        }
+        $this->ensureDemoLoginLogTable();
+        $table = defined('DEMO_LOGIN_LOG') ? DEMO_LOGIN_LOG : 'demo_login_log';
+        $ip = method_exists($this, 'getValidatedClientIp') ? $this->getValidatedClientIp() : '';
+        if ($ip === '' && class_exists('Halchal_Security')) {
+            $ip = Halchal_Security::clientIp();
+        }
+        $geo = $this->lookupIpLocation($ip);
+        $ua = isset($_SERVER['HTTP_USER_AGENT']) ? substr((string) $_SERVER['HTTP_USER_AGENT'], 0, 255) : '';
+        try {
+            $stmt = $this->db->prepare(
+                'INSERT INTO ' . $table . ' (user_id, username, ip_address, country, country_code, region, city, user_agent, logged_at)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            );
+            $stmt->execute(array(
+                isset($userRow['uin']) ? (int) $userRow['uin'] : 0,
+                isset($userRow['u01username']) ? substr((string) $userRow['u01username'], 0, 100) : 'demo',
+                $ip,
+                $geo['country'] !== '' ? $geo['country'] : null,
+                $geo['country_code'] !== '' ? $geo['country_code'] : null,
+                $geo['region'] !== '' ? $geo['region'] : null,
+                $geo['city'] !== '' ? $geo['city'] : null,
+                $ua,
+                date('Y-m-d H:i:s'),
+            ));
+            return true;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    /** Recent Demo Viewer logins for admin tracker. */
+    public function getDemoLoginLogs($limit = 100, $offset = 0) {
+        $this->ensureDemoLoginLogTable();
+        $table = defined('DEMO_LOGIN_LOG') ? DEMO_LOGIN_LOG : 'demo_login_log';
+        $limit = max(1, min(500, (int) $limit));
+        $offset = max(0, (int) $offset);
+        try {
+            $stmt = $this->db->query(
+                'SELECT * FROM ' . $table . ' ORDER BY logged_at DESC, id DESC LIMIT ' . $limit . ' OFFSET ' . $offset
+            );
+            return $stmt ? $stmt->fetchAll(PDO::FETCH_ASSOC) : array();
+        } catch (Exception $e) {
+            return array();
+        }
+    }
+
+    public function getDemoLoginStats() {
+        $this->ensureDemoLoginLogTable();
+        $table = defined('DEMO_LOGIN_LOG') ? DEMO_LOGIN_LOG : 'demo_login_log';
+        $stats = array('total' => 0, 'today' => 0, 'unique_ips' => 0, 'countries' => 0);
+        try {
+            $stats['total'] = (int) $this->db->query('SELECT COUNT(*) FROM ' . $table)->fetchColumn();
+            $stats['today'] = (int) $this->db->query(
+                'SELECT COUNT(*) FROM ' . $table . ' WHERE DATE(logged_at) = CURDATE()'
+            )->fetchColumn();
+            $stats['unique_ips'] = (int) $this->db->query(
+                'SELECT COUNT(DISTINCT ip_address) FROM ' . $table
+            )->fetchColumn();
+            $stats['countries'] = (int) $this->db->query(
+                'SELECT COUNT(DISTINCT country_code) FROM ' . $table . ' WHERE country_code IS NOT NULL AND country_code <> \'\''
+            )->fetchColumn();
+        } catch (Exception $e) {
+            // ignore
+        }
+        return $stats;
+    }
+
     public function getReporterInfo($id) {
         $result = $this->select("tbl_author", '*', array("cat01id" => $id));
         return $result->fetch();

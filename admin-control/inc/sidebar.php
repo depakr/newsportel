@@ -40,7 +40,7 @@ $financePages = array('ipo-dashboard', 'ipo-list', 'ipo-results', 'add-ipo', 'ad
 $teamPages = array('authors', 'add-user', 'profile_cat', 'add-profilecat');
 $settingsGeneralPages = array('site-setup', 'homepage-settings', 'mobile-nav-settings', 'pwa-settings');
 $settingsEngagePages = array('feedback-list', 'feedback-settings', 'trending-update-settings', 'mood-survey-settings');
-$settingsSecurityPages = array('security-settings', 'domain-license');
+$settingsSecurityPages = array('security-settings', 'domain-license', 'demo-logins');
 $settingsIntegratePages = array('facebook-settings', 'gemini-settings');
 $settingsWidgetPages = array(
     'live-score-settings', 'world-cup-settings', 'rashifal-settings', 'forex-settings',
@@ -235,6 +235,7 @@ $settingsPages = array_merge(
                     <ul class="sub-menu<?php echo $navSubShow($settingsSecurityPages); ?>">
                         <li class="<?php echo trim($navActive(array('security-settings'))); ?>"><a href="index.php?page=security-settings"><i class="fa fa-shield"></i> <span>Website security</span></a></li>
                         <li class="<?php echo trim($navActive(array('domain-license'))); ?>"><a href="index.php?page=domain-license"><i class="fa fa-key"></i> <span>Domain license</span></a></li>
+                        <li class="<?php echo trim($navActive(array('demo-logins'))); ?>"><a href="index.php?page=demo-logins"><i class="fa fa-map-marker"></i> <span>Demo logins</span></a></li>
                     </ul>
                 </li>
 

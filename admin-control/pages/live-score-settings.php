@@ -9,13 +9,16 @@ $cricapi_key = isset($settings['live_score_cricapi_key']) ? $settings['live_scor
 $auto_refresh = isset($settings['live_score_auto_refresh']) ? $settings['live_score_auto_refresh'] : '60';
 $match_id = isset($settings['live_score_match_id']) ? $settings['live_score_match_id'] : '';
 $credits_left = isset($settings['live_score_credits_left']) ? $settings['live_score_credits_left'] : '';
+$prefer_nepal = isset($settings['live_score_prefer_nepal']) ? $settings['live_score_prefer_nepal'] : '1';
+$series_title = isset($settings['live_score_series_title']) ? $settings['live_score_series_title'] : '';
+$series_logo = isset($settings['live_score_series_logo']) ? $settings['live_score_series_logo'] : '';
 
 $opts = isset($settings['live_score_display_options']) ? @json_decode($settings['live_score_display_options'], true) : array();
 if (!is_array($opts)) $opts = array();
 $def_opts = array(
     'show_title' => 1, 'show_date' => 1, 'show_venue' => 1, 'show_live_badge' => 1,
     'show_team1' => 1, 'show_team2' => 1, 'show_vs' => 1, 'show_refresh_btn' => 1,
-    'show_overs_balls' => 0, 'show_bat_bowl' => 1, 'show_target' => 1
+    'show_overs_balls' => 1, 'show_bat_bowl' => 1, 'show_target' => 1
 );
 foreach ($def_opts as $k => $v) {
     if (!isset($opts[$k])) $opts[$k] = $v;
@@ -26,8 +29,9 @@ foreach ($def_opts as $k => $v) {
         <h2>Live Score (Cricket)</h2>
     </header>
     <section>
-        <p class="help-block"><strong>Shortcode:</strong> <code>[udaypost_live_score]</code> — Use on any page or post. To show on the homepage automatically, enable "Show live score" below and add the shortcode to the homepage content, or it will appear after navigation when "Show on homepage" is used.</p>
-        <p class="help-block">Use a free API key from <a href="https://cricketdata.org/signup.aspx" target="_blank" rel="noopener">cricketdata.org</a> (CricAPI). Free tier: 100 requests/day.</p>
+        <p class="help-block"><strong>Advanced scoreboard:</strong> Nepali team names, नेपाली मिति, format badge (टी-२० / एकदिवसीय / टेस्ट), LIVE, target line, ताजा अपडेट.</p>
+        <p class="help-block"><strong>Shortcode:</strong> <code>[udaypost_live_score]</code> — homepage / any page. Enable “Show live score” below.</p>
+        <p class="help-block">API key from <a href="https://cricketdata.org/signup.aspx" target="_blank" rel="noopener">cricketdata.org</a> (CricAPI). Free tier: 100 requests/day. Ball-by-ball dots appear only when the API provides them.</p>
 
         <form method="post" action="?fol=actpages&amp;page=act_live_score_settings" id="live-score-form">
             <div class="form-group">
@@ -35,7 +39,27 @@ foreach ($def_opts as $k => $v) {
                     <input type="checkbox" name="live_score_show" value="1" <?php echo ($live_show === '1') ? 'checked' : ''; ?>>
                     Show live score
                 </label>
-                <p class="help-block">Show live score block on frontend when shortcode is used or on homepage. If unchecked, the shortcode outputs nothing.</p>
+                <p class="help-block">Show advanced live score card on frontend. If unchecked, shortcode outputs nothing.</p>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="live_score_prefer_nepal" value="1" <?php echo ($prefer_nepal === '1') ? 'checked' : ''; ?>>
+                    Prefer Nepal matches (T20 / ODI / Test / Rising Stars, etc.)
+                </label>
+                <p class="help-block">When no specific match is selected, auto-pick a Nepal game first (all formats).</p>
+            </div>
+
+            <h4>Series branding (left panel)</h4>
+            <div class="form-group">
+                <label for="live_score_series_title">Series title override (optional)</label>
+                <input type="text" name="live_score_series_title" id="live_score_series_title" class="form-control" value="<?php echo htmlspecialchars($series_title, ENT_QUOTES, 'UTF-8'); ?>" placeholder="e.g. ACC MEN'S ASIA CUP RISING STARS 2026">
+                <p class="help-block">Leave blank to use series name from the match (API).</p>
+            </div>
+            <div class="form-group">
+                <label for="live_score_series_logo">Series logo URL or filename</label>
+                <input type="text" name="live_score_series_logo" id="live_score_series_logo" class="form-control" value="<?php echo htmlspecialchars($series_logo, ENT_QUOTES, 'UTF-8'); ?>" placeholder="https://… or logo file under assets/images/">
+                <p class="help-block">Shown in the left white card like the tournament logo.</p>
             </div>
 
             <h4>CricAPI / Cricket Data API key</h4>
@@ -75,7 +99,7 @@ foreach ($def_opts as $k => $v) {
                 <label><input type="checkbox" name="display_show_refresh_btn" value="1" <?php echo !empty($opts['show_refresh_btn']) ? 'checked' : ''; ?>> Refresh button (ताजा अपडेट)</label>
             </div>
             <div class="form-group">
-                <label><input type="checkbox" name="display_show_overs_balls" value="1" <?php echo !empty($opts['show_overs_balls']) ? 'checked' : ''; ?>> Overs &amp; recent balls (ball-by-ball)</label>
+                <label><input type="checkbox" name="display_show_overs_balls" value="1" <?php echo !empty($opts['show_overs_balls']) ? 'checked' : ''; ?>> Overs &amp; recent balls (when API provides balls)</label>
             </div>
             <div class="form-group">
                 <label><input type="checkbox" name="display_show_bat_bowl" value="1" <?php echo !empty($opts['show_bat_bowl']) ? 'checked' : ''; ?>> Batting / Bowling indicator</label>
@@ -112,7 +136,12 @@ foreach ($def_opts as $k => $v) {
                                 $name = implode(' vs ', array_filter($parts));
                             }
                             if ($name === '') $name = 'Match ' . $id;
-                            echo '<option value="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"' . ($match_id === $id ? ' selected' : '') . '>' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '</option>';
+                            $mt = isset($m['matchType']) ? strtoupper(trim((string) $m['matchType'])) : '';
+                            $isNp = (bool) preg_match('/\bnepal\b|\bnep\b/i', $name . ' ' . (isset($m['teams']) && is_array($m['teams']) ? implode(' ', $m['teams']) : ''));
+                            $label = $name;
+                            if ($mt !== '') $label .= ' [' . $mt . ']';
+                            if ($isNp) $label .= ' ★ Nepal';
+                            echo '<option value="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"' . ($match_id === $id ? ' selected' : '') . '>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</option>';
                         }
                     }
                     ?>

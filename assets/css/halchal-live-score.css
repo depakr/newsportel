@@ -1,5 +1,5 @@
 /**
- * Live cricket score card (inc/live-score-block.php)
+ * Advanced live cricket scoreboard (Nepali-friendly T20 / ODI / Test)
  */
 .udaypost-live-score-wrap {
 	font-family: var(--font-body, inherit);
@@ -8,80 +8,202 @@
 	width: 100%;
 }
 
-
-.udaypost-live-score-card {
-	background: var(--halchal-feature-strip-bg, var(--color-header-bg, #1a365d));
-	color: var(--halchal-feature-on-accent);
-	border-radius: 10px;
-	padding: 12px 14px;
-	margin-bottom: 0;
-	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+.udaypost-live-score-card--advanced {
+	display: flex;
+	align-items: stretch;
+	gap: 0;
+	background:
+		radial-gradient(1200px 280px at 20% -40%, rgba(80, 140, 255, 0.28), transparent 55%),
+		radial-gradient(900px 240px at 90% 120%, rgba(40, 100, 220, 0.22), transparent 50%),
+		linear-gradient(135deg, #07153a 0%, #0a1f55 45%, #0d2a6b 100%);
+	color: #fff;
+	border-radius: 14px;
+	padding: 0;
+	overflow: hidden;
+	box-shadow: 0 8px 28px rgba(7, 21, 58, 0.35);
+	position: relative;
 }
 
-.udaypost-live-score-header-top {
+.udaypost-live-score-card--advanced::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		repeating-linear-gradient(
+			-18deg,
+			transparent,
+			transparent 18px,
+			rgba(255, 255, 255, 0.015) 18px,
+			rgba(255, 255, 255, 0.015) 36px
+		);
+	pointer-events: none;
+}
+
+.udaypost-live-score-brand {
+	position: relative;
+	z-index: 1;
+	flex: 0 0 150px;
+	max-width: 170px;
+	padding: 14px 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 8px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+	border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.udaypost-live-score-brand-logo-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.udaypost-live-score-series-logo {
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+	background: #fff;
+	border-radius: 10px;
+	padding: 6px;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.udaypost-live-score-format-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+	text-transform: uppercase;
+}
+
+.udaypost-live-score-format-badge[data-type="t20"] {
+	background: #e11d48;
+}
+
+.udaypost-live-score-format-badge[data-type="odi"] {
+	background: #2563eb;
+}
+
+.udaypost-live-score-format-badge[data-type="test"] {
+	background: #059669;
+}
+
+.udaypost-live-score-series {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.udaypost-live-score-main {
+	position: relative;
+	z-index: 1;
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 12px 16px 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.udaypost-live-score-header {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	gap: 8px;
-	margin-bottom: 6px;
-}
-
-.udaypost-live-score-title {
-	margin: 0;
-	font-size: var(--halchal-feature-fs-lg);
-	font-weight: 700;
-	line-height: var(--halchal-feature-line-tight);
-	flex: 1 1 auto;
+	gap: 10px;
 }
 
 .udaypost-live-score-meta {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 4px 10px;
-	margin-bottom: 8px;
-	font-size: var(--halchal-feature-fs-sm);
-	color: rgba(255, 255, 255, 0.92);
+	gap: 4px 14px;
+	font-size: 12px;
+	color: rgba(255, 255, 255, 0.9);
 }
 
 .udaypost-live-score-meta .fa {
-	margin-right: 0.25rem;
+	margin-right: 0.3rem;
 	opacity: 0.9;
 }
 
 .udaypost-live-score-badge {
 	flex-shrink: 0;
-	color: var(--halchal-feature-on-accent);
-	padding: 4px 10px;
-	border-radius: 12px;
-	font-size: var(--halchal-feature-fs-meta);
-	font-weight: 700;
-	letter-spacing: 0.02em;
+	color: #fff;
+	padding: 4px 11px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
 	line-height: 1.3;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
 }
 
 .udaypost-live-score-badge--live {
-	background: var(--halchal-feature-live);
+	background: #dc2626;
+}
+
+.udaypost-live-score-badge--live::before {
+	content: '';
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+	animation: udaypost-live-pulse 1.4s ease-out infinite;
 }
 
 .udaypost-live-score-badge--finished {
-	background: var(--halchal-feature-success);
+	background: #16a34a;
+}
+
+.udaypost-live-score-badge--upcoming {
+	background: #64748b;
+}
+
+@keyframes udaypost-live-pulse {
+	0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+	70% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+.udaypost-live-score-title.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
 }
 
 .udaypost-live-score-teams {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
 	align-items: center;
-	gap: 6px 10px;
-	padding: 2px 0;
+	gap: 10px 14px;
+	padding: 4px 0 2px;
 }
 
 .udaypost-live-score-team {
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	gap: 6px;
-	flex: 1 1 0;
+	gap: 10px;
 	min-width: 0;
 }
 
@@ -95,6 +217,7 @@
 	flex-direction: column;
 	align-items: flex-start;
 	min-width: 0;
+	gap: 2px;
 }
 
 .udaypost-live-score-team2 .udaypost-live-score-team-main {
@@ -102,119 +225,174 @@
 }
 
 .udaypost-live-score-flag {
-	border-radius: 3px;
-	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-	flex-shrink: 0;
-	width: 32px;
-	height: 24px;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
 	object-fit: cover;
+	flex-shrink: 0;
+	border: 2px solid rgba(255, 255, 255, 0.85);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+	background: #fff;
 }
 
 .udaypost-live-score-team-name {
-	font-size: var(--halchal-feature-fs-sm);
-	font-weight: 600;
-	line-height: var(--halchal-feature-line-tight);
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.25;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	max-width: 100%;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.udaypost-live-score-team.is-batting .udaypost-live-score-team-name::after {
+	content: '\f091';
+	font-family: FontAwesome;
+	font-size: 12px;
+	color: #fbbf24;
 }
 
 .udaypost-live-score-scoreline {
 	display: flex;
 	align-items: baseline;
-	gap: 4px;
+	gap: 6px;
 	flex-wrap: wrap;
 }
 
 .udaypost-live-score-runs {
-	font-size: var(--halchal-feature-fs-xl);
+	font-size: 22px;
 	font-weight: 800;
-	line-height: 1.2;
+	line-height: 1.15;
+	letter-spacing: 0.01em;
 }
 
 .udaypost-live-score-overs {
-	font-size: var(--halchal-feature-fs-sm);
+	font-size: 13px;
 	opacity: 0.92;
 }
 
 .udaypost-live-score-vs {
-	width: 36px;
-	height: 36px;
+	width: 42px;
+	height: 42px;
 	flex-shrink: 0;
 	border-radius: 50%;
-	background: var(--halchal-feature-surface);
-	color: var(--halchal-feature-strip-bg, var(--color-header-bg));
-	font-size: var(--halchal-feature-fs-meta);
+	background: #fff;
+	color: #0a1f55;
+	font-size: 12px;
 	font-weight: 800;
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+	justify-self: center;
+}
+
+.udaypost-live-score-footer-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-top: 2px;
+	padding-top: 8px;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.udaypost-live-score-balls-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.udaypost-live-score-balls-label {
+	font-size: 12px;
+	opacity: 0.92;
+	white-space: nowrap;
+}
+
+.udaypost-live-score-balls {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+}
+
+.udaypost-live-score-ball {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	font-weight: 700;
+	background: rgba(255, 255, 255, 0.18);
+	color: #fff;
+}
+
+.udaypost-live-score-ball--wicket {
+	background: #dc2626;
+}
+
+.udaypost-live-score-ball--four {
+	background: #2563eb;
+}
+
+.udaypost-live-score-ball--six {
+	background: #7c3aed;
+}
+
+.udaypost-live-score-summary {
+	flex: 1 1 160px;
+	min-width: 0;
+	padding: 0;
+	background: transparent;
+	border-radius: 0;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: #fbbf24;
 }
 
 .udaypost-live-score-refresh {
-	background: var(--halchal-feature-surface);
-	color: var(--halchal-feature-live);
+	background: #fff;
+	color: #dc2626;
 	border: 0;
-	padding: 8px 14px;
-	border-radius: 14px;
+	padding: 8px 16px;
+	border-radius: 999px;
 	font-weight: 700;
-	font-size: var(--halchal-feature-fs-sm);
-	min-height: var(--halchal-feature-touch);
+	font-size: 13px;
+	min-height: 36px;
 	cursor: pointer;
 	margin-left: auto;
 	flex-shrink: 0;
-	transition: opacity 0.2s;
+	transition: opacity 0.2s, transform 0.15s;
 	white-space: nowrap;
 }
 
 .udaypost-live-score-refresh:hover {
-	opacity: 0.92;
+	opacity: 0.94;
+	transform: translateY(-1px);
 }
 
 .udaypost-live-score-refresh:disabled {
 	opacity: 0.65;
 	cursor: not-allowed;
-}
-
-.udaypost-live-score-result {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 4px 8px;
-	margin-top: 6px;
-	padding-top: 6px;
-	border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.udaypost-live-score-summary {
-	flex: 1 1 auto;
-	padding: 6px 10px;
-	background: rgba(255, 255, 255, 0.1);
-	border-radius: 6px;
-	font-size: var(--halchal-feature-fs-sm);
-	line-height: var(--halchal-feature-line);
-	min-width: 0;
+	transform: none;
 }
 
 .udaypost-live-score-updated {
 	margin: 0;
-	font-size: var(--halchal-feature-fs-meta);
-	opacity: 0.88;
-	flex-shrink: 0;
-}
-
-.udaypost-live-score-updated::before {
-	content: '\f017 ';
-	font-family: FontAwesome;
-	margin-right: 0.2rem;
+	font-size: 11px;
+	opacity: 0.78;
 }
 
 .udaypost-live-score-loading {
 	padding: 0.65rem;
 	color: var(--color-body, #333);
-	font-size: var(--halchal-feature-fs-md);
+	font-size: 14px;
 }
 
 .udaypost-live-score-error {
@@ -222,47 +400,69 @@
 	color: #721c24;
 	background: #f8d7da;
 	border-radius: 6px;
-	font-size: var(--halchal-feature-fs-md);
+	font-size: 14px;
 }
 
 .udaypost-live-score-no-match {
 	padding: 0.75rem 0.95rem;
-	color: var(--halchal-feature-on-accent);
-	background: var(--color-header-bg, #1a365d);
+	color: #fff;
+	background: #0a1f55;
 	border-radius: 8px;
-	font-size: var(--halchal-feature-fs-md);
+	font-size: 14px;
 }
 
-@media (max-width: 575px) {
-	.udaypost-live-score-teams {
-		display: grid;
-		grid-template-columns: 1fr auto 1fr;
-		grid-template-rows: auto auto;
-		gap: 6px;
+@media (max-width: 767px) {
+	.udaypost-live-score-card--advanced {
+		flex-direction: column;
 	}
 
-	.udaypost-live-score-team1 {
-		grid-column: 1;
-		grid-row: 1;
+	.udaypost-live-score-brand {
+		flex: none;
+		max-width: none;
+		width: 100%;
+		flex-direction: row;
+		justify-content: flex-start;
+		text-align: left;
+		padding: 10px 14px;
+		border-right: 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+		gap: 12px;
 	}
 
-	.udaypost-live-score-vs {
-		grid-column: 2;
-		grid-row: 1;
-		justify-self: center;
+	.udaypost-live-score-brand-logo-wrap {
+		flex-direction: row;
+		align-items: center;
 	}
 
-	.udaypost-live-score-team2 {
-		grid-column: 3;
-		grid-row: 1;
+	.udaypost-live-score-series-logo {
+		width: 48px;
+		height: 48px;
+	}
+
+	.udaypost-live-score-series {
+		text-align: left;
+		flex: 1 1 auto;
+	}
+
+	.udaypost-live-score-main {
+		padding: 12px;
+	}
+
+	.udaypost-live-score-runs {
+		font-size: 18px;
+	}
+
+	.udaypost-live-score-flag {
+		width: 40px;
+		height: 40px;
 	}
 
 	.udaypost-live-score-refresh {
-		grid-column: 1 / -1;
-		grid-row: 2;
-		margin-left: 0;
 		width: 100%;
-		min-height: var(--halchal-feature-touch);
-		font-size: var(--halchal-feature-fs-md);
+		margin-left: 0;
+	}
+
+	.udaypost-live-score-summary {
+		flex: 1 1 100%;
 	}
 }

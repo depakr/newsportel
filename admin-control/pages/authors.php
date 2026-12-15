@@ -1,7 +1,7 @@
 <?php
 /**
- * Author / Our team: lists users where our_team = 1 (Yes).
- * Team = profile category (e.g. सम्पादक रिपोर) defined in Add category; user's role = that category.
+ * Team list: our_team = Yes (news authors) + Super Admins (auth = All).
+ * Super Admin always appears here so name / username / password can be edited.
  */
 if ($previlage != 'All' && !(isset($arr_prev) && in_array(1, $arr_prev))) {
     $obj->redirect('?page=404');
@@ -13,22 +13,38 @@ $profile_cats = array();
 if ($res_prof_cat) {
     while ($r = $res_prof_cat->fetch(PDO::FETCH_ASSOC)) $profile_cats[] = $r;
 }
-// Team members: our_team = 1, optionally filter by role (profile category)
-$where = "(our_team = 1 OR our_team = '1')";
+// Team members + Super Admins (auth All/ALL/all); optionally filter by role
+$where = "(our_team = 1 OR our_team = '1' OR UPPER(TRIM(COALESCE(auth, ''))) = 'ALL')";
 $params = array();
 if ($filter_role > 0) {
-    $where .= " AND role = :role";
+    $where .= " AND (role = :role OR UPPER(TRIM(COALESCE(auth, ''))) = 'ALL')";
     $params[':role'] = $filter_role;
 }
 try {
-    $sql = "SELECT * FROM u01user WHERE " . $where . " ORDER BY u01fullname ASC";
+    $sql = "SELECT * FROM u01user WHERE " . $where . " ORDER BY CASE WHEN UPPER(TRIM(COALESCE(auth, ''))) = 'ALL' THEN 0 ELSE 1 END, u01fullname ASC";
     $stmt = $obj->db->prepare($sql);
     $stmt->execute($params);
     $team_members = $stmt ? $stmt->fetchAll(PDO::FETCH_ASSOC) : array();
 } catch (Exception $e) {
     $team_members = array();
 }
-$title = $filter_role > 0 ? 'Team' : 'Team';
+// Always include the logged-in Super Admin if missing (auth casing / edge cases)
+if ($previlage === 'All' && !empty($auth)) {
+    $seen = false;
+    foreach ($team_members as $tm) {
+        if ((int) $tm['uin'] === (int) $auth) {
+            $seen = true;
+            break;
+        }
+    }
+    if (!$seen) {
+        $self = $obj->getDataByField('u01user', 'uin', (int) $auth);
+        if (is_array($self) && !empty($self['uin'])) {
+            array_unshift($team_members, $self);
+        }
+    }
+}
+$title = 'Team';
 $cat_name = '';
 if ($filter_role > 0) {
     $cr = $obj->getDataByField('p02prof_cat', 'cat01id', $filter_role);
@@ -42,7 +58,7 @@ if ($filter_role > 0) {
         <a href="?fol=form&amp;page=add-user&amp;action=add" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> Add Member</a>
     </header>
     <section>
-        <p class="help-block">Team members appear as news authors. Set their <strong>Role</strong> under Team → Roles.</p>
+        <p class="help-block">Team members appear as news authors. <strong>Super Admin</strong> is always listed here so you can edit name and login. Set other roles under Team → Roles.</p>
         <div class="form-group margin-bottom">
             <label for="author-role-filter">Filter by role</label>
             <select class="form-control" id="author-role-filter" style="max-width:280px;" onchange="window.location='?page=authors&role='+this.value;">
@@ -67,9 +83,13 @@ if ($filter_role > 0) {
                     <?php
                     $sn = 1;
                     foreach ($team_members as $u):
+                        $is_super = (isset($u['auth']) && strtoupper(trim((string) $u['auth'])) === 'ALL');
                         $role_id = isset($u['role']) ? (int) $u['role'] : 0;
                         $roleRow = $role_id > 0 ? $obj->getDataByField('p02prof_cat', 'cat01id', $role_id) : null;
                         $roleName = $roleRow && isset($roleRow['cat01category']) ? Functions::fixNepaliMojibake($roleRow['cat01category']) : '—';
+                        if ($is_super) {
+                            $roleName = 'Super Admin';
+                        }
                     ?>
                     <tr>
                         <td><?php echo $sn++; ?></td>

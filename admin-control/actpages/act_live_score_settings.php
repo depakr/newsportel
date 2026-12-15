@@ -9,9 +9,12 @@ if (!isset($_POST['btn_live_score_settings'])) {
 }
 
 $live_show = isset($_POST['live_score_show']) ? '1' : '0';
+$prefer_nepal = isset($_POST['live_score_prefer_nepal']) ? '1' : '0';
 $cricapi_key = isset($_POST['live_score_cricapi_key']) ? trim($_POST['live_score_cricapi_key']) : '';
 $auto_refresh = isset($_POST['live_score_auto_refresh']) ? max(0, (int) $_POST['live_score_auto_refresh']) : 60;
 $match_id = isset($_POST['live_score_match_id']) ? trim($_POST['live_score_match_id']) : '';
+$series_title = isset($_POST['live_score_series_title']) ? trim($_POST['live_score_series_title']) : '';
+$series_logo = isset($_POST['live_score_series_logo']) ? trim($_POST['live_score_series_logo']) : '';
 
 $opts = array(
     'show_title' => isset($_POST['display_show_title']) ? 1 : 0,
@@ -29,9 +32,12 @@ $opts = array(
 
 $options = array(
     'live_score_show' => $live_show,
+    'live_score_prefer_nepal' => $prefer_nepal,
     'live_score_cricapi_key' => $cricapi_key,
     'live_score_auto_refresh' => (string) $auto_refresh,
     'live_score_match_id' => $match_id,
+    'live_score_series_title' => $series_title,
+    'live_score_series_logo' => $series_logo,
     'live_score_display_options' => json_encode($opts),
 );
 

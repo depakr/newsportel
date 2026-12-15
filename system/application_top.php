@@ -76,6 +76,8 @@ require_once APP_ROOT . '/classes/user_previlage.php';
 // -----------------------------
 $cal = new Nepali_Calendar();
 $obj = new Functions();
+$GLOBALS['obj'] = $obj;
+$GLOBALS['usr'] = null;
 
 // IMPORTANT: Force MySQL UTF-8 (PDO) — skipped if already set via PDO INIT_COMMAND
 if ($obj->db instanceof PDO) {
@@ -83,6 +85,7 @@ if ($obj->db instanceof PDO) {
 }
 
 $usr = new User($obj->db);
+$GLOBALS['usr'] = $usr;
 $usrPrev = new User_Privilage($obj->db);
 
 if (function_exists('_hl_rt_enforce')) {
@@ -95,6 +98,7 @@ if (function_exists('halchal_license_enforce')) {
 require_once $sysDir . '/halchal_security.php';
 Halchal_Security::enforceMaintenanceIfNeeded($obj);
 Halchal_Security::enforceAdminRequestAuth($usr);
+Halchal_Security::enforceDemoReadOnly($obj);
 
 // Track validated site visitors (skip admin panel and bots)
 $reqUri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '';
