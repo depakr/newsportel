@@ -183,24 +183,6 @@ body.login-page #content form input[type="submit"]:hover {
     transform: scale(0.99);
 }
 
-.login-demo-box {
-    margin-top: 18px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #fff;
-    font-size: 13px;
-    line-height: 1.45;
-}
-.login-demo-box strong { display: block; margin-bottom: 6px; }
-.login-demo-box code {
-    background: rgba(0, 0, 0, 0.25);
-    padding: 1px 6px;
-    border-radius: 4px;
-    color: #fff;
-}
-.login-demo-note { margin: 8px 0 0; opacity: 0.9; font-size: 12px; }
 .login-forgot {
     margin: 18px 0 0;
     text-align: center;

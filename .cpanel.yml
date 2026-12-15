@@ -1,0 +1,8 @@
+---
+# cPanel Git deployment — copies code into the live web root.
+# Keeps server config + uploads untouched.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/udaypost/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/rsync -a --delete --exclude='.git' --exclude='.cpanel.yml' --exclude='deploy/' --exclude='marketing/' --exclude='system/config.php' --exclude='system/config.live.php' --exclude='system/license.lock' --exclude='uploads/' --exclude='cache/*.json' --exclude='freshdb/' --exclude='*.sql' --exclude='.gitignore' ./ $DEPLOYPATH
